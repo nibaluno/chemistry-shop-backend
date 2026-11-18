@@ -9,10 +9,20 @@
 
     <header>
         <h1 itemprop="headline">Добро пожаловать в магазин <abbr title="Закрытое акционерное общество">ЗАО</abbr> «ХимТорг»</h1>
-        <p itemprop="description">Ваш надёжный поставщик <dfn title="Химические средства для бытовых нужд">бытовой химии</dfn> с <time datetime="2010">2010</time> года.</p>
+        <p itemprop="description">Ваш надёжный поставщик <dfn title="Химические средства для бытовых нужд">бытовой химии</dfn> с <time datetime="2010">2010</time> года. <span class="highlight">Качество и сервис — наш приоритет.</span></p>
     </header>
 
-    <!-- Логотип компании -->
+    <section id="cleaning-demo" aria-label="Анимация: чистящее средство и губка">
+        <div class="cleaning-animation">
+            <div class="surface" aria-hidden="true"></div>
+            <div class="spray-bottle" aria-hidden="true"></div>
+            <div class="spray-mist" aria-hidden="true"></div>
+            <div class="sponge" aria-hidden="true"></div>
+            <div class="brand-name" aria-hidden="true">ХимТорг</div>
+        </div>
+    </section>
+
+    <!-- cmd G -->
     <section id="company-logo" aria-labelledby="logo-heading" itemscope itemtype="https://schema.org/Organization">
         <h2 id="logo-heading">Логотип компании</h2>
         <figure>
@@ -25,14 +35,13 @@
         </figure>
     </section>
 
-    <!-- Рекламные баннеры -->
     <section id="banners" aria-labelledby="banners-heading">
         <h2 id="banners-heading">Акции и спецпредложения</h2>
         <div class="banner-carousel" role="region" aria-label="Рекламные баннеры">
             <figure id="banner-1">
                 <picture>
                     <source media="(max-width: 768px)" srcset="{% static 'images/banner1.png' %}">
-                    <img src="{% static 'images/banner1.png' %}" alt="Скидки до 30% на бытовую химию" class="responsive" width="800" height="280" loading="eager">
+                    <img src="{% static 'images/banner2.png' %}" alt="Скидки до 30% на бытовую химию" class="responsive" width="800" height="280" loading="eager">
                 </picture>
                 <figcaption>Скидки до 30% на всю бытовую химию — было <del>100%</del>, стало <ins>70%</ins> цены<small><sup>*</sup></small></figcaption>
             </figure>
@@ -84,13 +93,15 @@
 
     <!-- Последняя новость -->
     <section id="latest-news" aria-labelledby="news-heading">
+        <span class="news-badge">Новое</span>
         <h2 id="news-heading">Последняя новость</h2>
         {% if latest_news %}
         <article itemscope itemtype="https://schema.org/NewsArticle">
             <h3 itemprop="headline">{{ latest_news.title }}</h3>
-            <!-- Безопасный формат даты без долей секунд -->
             <p><time datetime="{{ latest_news.date_published|date:'Y-m-d\TH:i:s' }}" itemprop="datePublished">{{ latest_news.date_published|date:"d.m.Y H:i" }}</time></p>
-            <p itemprop="description">{{ latest_news.short_content }}</p>
+            <div class="article-text">
+                <p itemprop="description">{{ latest_news.short_content }}</p>
+            </div>
             <p><a href="{% url 'news_detail' year=latest_news.date_published|date:'Y' slug=latest_news.slug %}" title="Читать полную статью" itemprop="url">Читать далее →</a></p>
         </article>
         {% else %}
@@ -124,7 +135,8 @@
     <section id="about-quote" aria-labelledby="quote-heading">
         <h2 id="quote-heading">О нас в цитатах</h2>
         <blockquote cite="https://himtorg.by/about">
-            <p>«Чистота — это не роскошь, а необходимость каждого дома.»</p>
+            <p><q lang="ru">Чистота — это не роскошь, а необходимость каждого дома.</q></p>
+            <p><q lang="en">Cleanliness is not a luxury, but a necessity of every home.</q></p>
             <footer>— <cite>Директор «ХимТорг»</cite></footer>
         </blockquote>
 
@@ -143,7 +155,7 @@
         </p>
     </section>
 
-    <!-- Таблица -->
+<!-- Таблица -->
     <section id="price-table" aria-labelledby="table-heading">
         <h2 id="table-heading">Сравнение популярных категорий</h2>
         <table class="data-table" aria-describedby="table-desc">
@@ -170,10 +182,10 @@
                     <th id="r2-cat" scope="row" headers="th-cat">Гели</th>
                     <td headers="th-sales th-qty r2-cat">980</td>
                     <td headers="th-sales th-rev r2-cat">14 700.00</td>
-                    <td headers="th-rating r2-cat">4.6</td>
+                    <td  headers="th-rating r2-cat">4.6</td>
                 </tr>
                 <tr>
-                    <th id="r3-cat" scope="row" headers="th-cat">Средства для посуды</th>
+                    <th  id="r3-cat" scope="row" headers="th-cat">Средства для посуды</th>
                     <td headers="th-sales th-qty r3-cat">2 100</td>
                     <td headers="th-sales th-rev r3-cat">21 000.00</td>
                     <td headers="th-rating r3-cat">4.9</td>
@@ -182,7 +194,7 @@
             <tfoot>
                 <tr>
                     <th id="tf-total" scope="row" headers="th-cat">Итого</th>
-                    <td headers="th-sales th-qty tf-total" colspan="2">54 450.00 BYN</td>
+                    <td headers="th-sales th-qty th-rev tf-total" colspan="2">54 450.00 BYN</td>
                     <td headers="th-rating tf-total">4.77</td>
                 </tr>
             </tfoot>
@@ -232,11 +244,11 @@ final = calculate_discount(100, 15)  # 85.0</code></pre>
     <!-- Якорные ссылки -->
     <nav aria-label="Быстрые ссылки по странице" id="page-anchors">
         <h2>Каталог быстрых ссылок</h2>
-        <ul>
-            <li><a href="#banners">↑ К баннерам</a></li>
-            <li><a href="#catalog">↑ К каталогу</a></li>
-            <li><a href="#partners">↑ К партнёрам</a></li>
-            <li><a href="#price-table">↑ К таблице</a></li>
+        <ul class="unicode-list">
+            <li><a href="#banners">К баннерам</a></li>
+            <li><a href="#catalog">К каталогу</a></li>
+            <li><a href="#partners">К партнёрам</a></li>
+            <li><a href="#price-table">К таблице</a></li>
         </ul>
     </nav>
 

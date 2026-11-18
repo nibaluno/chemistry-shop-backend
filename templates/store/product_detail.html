@@ -47,7 +47,6 @@
                 <dd><time datetime="{{ product.date_added|date:'Y-m-d' }}">{{ product.date_added|date:"d.m.Y" }}</time></dd>
             </dl>
 
-            <!-- Добавить в корзину -->
             <form action="{% url 'add_to_cart' product_id=product.pk %}" method="post">
                 {% csrf_token %}
                 <button type="submit" class="btn btn-success" title="Добавить {{ product.name }} в корзину" data-action="add-to-cart">
@@ -59,7 +58,6 @@
 
     <hr>
 
-    <!-- Отзывы -->
     <section id="reviews" aria-labelledby="reviews-heading">
         <h2 id="reviews-heading">Отзывы (<data value="{{ product.reviews.count }}">{{ product.reviews.count }}</data>)</h2>
 

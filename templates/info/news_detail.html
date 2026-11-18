@@ -31,7 +31,9 @@
 
     <section itemprop="articleBody" aria-labelledby="article-body">
         <h2 id="article-body" hidden>Полный текст</h2>
-        {{ news_item.full_content|linebreaks }}
+        <div class="article-columns article-text">
+            {{ news_item.full_content|linebreaks }}
+        </div>
     </section>
 
     <aside aria-labelledby="related-heading">

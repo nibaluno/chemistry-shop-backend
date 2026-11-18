@@ -13,21 +13,23 @@
     <section aria-labelledby="vacancies-list-heading">
         <h2 id="vacancies-list-heading" hidden>Список вакансий</h2>
 
-        {% for v in vacancies %}
-        <article itemscope itemtype="https://schema.org/JobPosting" id="vacancy-{{ v.id }}" data-vacancy-id="{{ v.id }}">
-            <header>
-                <h3 itemprop="title">{{ v.title }}</h3>
-                <p>Добавлено: <time datetime="{{ v.date_added|date:'Y-m-d' }}" itemprop="datePosted">{{ v.date_added|date:"d.m.Y" }}</time></p>
-            </header>
-            <p itemprop="description">{{ v.description }}</p>
-            <p>
-                <a href="{% url 'contacts' %}" class="btn btn-primary" title="Откликнуться на вакансию {{ v.title }}">Откликнуться</a>
-            </p>
-            <hr>
-        </article>
-        {% empty %}
-        <p>На данный момент открытых вакансий нет.</p>
-        {% endfor %}
+        <div class="vacancies-float-container">
+            {% for v in vacancies %}
+            <article class="vacancy-float" itemscope itemtype="https://schema.org/JobPosting" id="vacancy-{{ v.id }}" data-vacancy-id="{{ v.id }}">
+                <header>
+                    <h3 itemprop="title">{{ v.title }}</h3>
+                    <p>Добавлено: <time datetime="{{ v.date_added|date:'Y-m-d' }}" itemprop="datePosted">{{ v.date_added|date:"d.m.Y" }}</time></p>
+                </header>
+                <p itemprop="description">{{ v.description }}</p>
+                <p>
+                    <a href="{% url 'contacts' %}" class="btn btn-primary" title="Откликнуться на вакансию {{ v.title }}">Откликнуться</a>
+                </p>
+            </article>
+            {% empty %}
+            <p>На данный момент открытых вакансий нет.</p>
+            {% endfor %}
+            <div class="vacancy-clear"></div>
+        </div>
     </section>
 
 </article>

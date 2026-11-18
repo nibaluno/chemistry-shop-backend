@@ -2,7 +2,9 @@
 <!DOCTYPE html>
 <html lang="ru" dir="ltr" itemscope itemtype="https://schema.org/WebPage">
 <head>
+
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{% block meta_description %}Магазин бытовой химии «ХимТорг» — широкий ассортимент моющих средств, порошков, гелей и аксессуаров для уборки с доставкой по Беларуси.{% endblock %}">
     <meta name="keywords" content="{% block meta_keywords %}бытовая химия, моющие средства, порошки, гели, ХимТорг, Беларусь{% endblock %}">
@@ -18,9 +20,9 @@
 
     <title>{% block title %}Магазин бытовой химии «ХимТорг»{% endblock %}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}" sizes="any">
+    <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}" sizes="any">
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
 
     <script type="application/ld+json">
     {
@@ -40,18 +42,19 @@
     {% block extra_head %}{% endblock %}
     {% block extra_css %}{% endblock %}
 </head>
+
 <body id="top" data-site="himtorg" data-lang="ru">
 
-    <a href="#main-content" class="skip-link" tabindex="1" title="Перейти к основному содержимому">Перейти к содержимому</a>
+    <a href="#main-content" class="skip-link" tabindex="1" accesskey="s" title="Перейти к основному содержимому (Alt+S)">Перейти к содержимому</a>
 
-    <header class="site-header" id="site-header" itemscope itemtype="https://schema.org/WPHeader">
+    <header class="site-header" role="banner" id="site-header" itemscope itemtype="https://schema.org/WPHeader">
         <div class="header-top">
             <a href="{% url 'home' %}" class="logo-link" title="На главную — ХимТорг" itemprop="url">
                 <img src="{% static 'images/logo.png' %}" alt="Логотип магазина ХимТорг" width="200" height="60" itemprop="logo">
-                <span itemprop="name" hidden>ХимТорг</span>
+                <span class="company-name" itemprop="name" translate="no">ХимТорг</span>
             </a>
 
-            <nav class="nav-horizontal" aria-label="Основная навигация" id="main-nav">
+            <nav class="nav-horizontal" role="navigation" aria-label="Основная навигация" id="main-nav">
                 <ul role="menubar">
                     <li role="none"><a href="{% url 'home' %}" role="menuitem" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Главная</a></li>
                     <li role="none"><a href="{% url 'about' %}" role="menuitem" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О компании</a></li>
@@ -85,15 +88,15 @@
     </header>
 
     {% if messages %}
-    <aside aria-live="polite" id="flash-messages" class="flash-messages" style="max-width:1200px;margin:0.5rem auto;padding:0 1rem;">
+    <aside role="status" aria-live="polite" id="flash-messages" class="flash-messages">
         {% for message in messages %}
-            <p data-message-level="{{ message.tags }}" style="padding:0.5rem 1rem;border-radius:4px;background:#e3f2fd;">{{ message }}</p>
+            <p data-message-level="{{ message.tags }}">{{ message }}</p>
         {% endfor %}
     </aside>
     {% endif %}
 
     <div class="layout-wrapper">
-        <nav class="nav-vertical" aria-label="Дополнительная навигация" id="side-nav">
+        <nav class="nav-vertical" role="navigation" aria-label="Дополнительная навигация" id="side-nav">
             <h2 id="side-nav-heading">Разделы</h2>
             <ul aria-labelledby="side-nav-heading">
                 <li><a href="{% url 'home' %}#catalog" title="Каталог на главной">Каталог</a></li>
@@ -107,12 +110,12 @@
             </ul>
         </nav>
 
-        <main id="main-content" tabindex="-1" itemprop="mainContentOfPage">
+        <main role="main" id="main-content" tabindex="-1" itemprop="mainContentOfPage">
             {% block content %}{% endblock %}
         </main>
     </div>
 
-    <footer class="site-footer" id="site-footer" itemscope itemtype="https://schema.org/WPFooter">
+    <footer class="site-footer" role="contentinfo" id="site-footer" itemscope itemtype="https://schema.org/WPFooter">
         <p>&copy; <time datetime="2026">2026</time> <span itemprop="copyrightHolder">ЗАО «ХимТорг»</span>. Все права защищены.</p>
         <p>
             <a href="{% url 'privacy' %}" title="Политика конфиденциальности">Политика конфиденциальности</a> |
@@ -127,6 +130,14 @@
             email: <a href="mailto:info@himtorg.by" itemprop="email">info@himtorg.by</a>
         </address>
     </footer>
+
+    <!-- Прелоадер (ЛР2, вариант: точки по кругу) — без JS -->
+    <div class="page-preloader" role="status" aria-label="Индикатор загрузки">
+        <p>Загрузка данных…</p>
+        <div class="preloader-dots" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
 
     {% block extra_js %}{% endblock %}
 </body>

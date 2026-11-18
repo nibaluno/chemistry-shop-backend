@@ -3284,3 +3284,205 @@ WARNING 2026-09-17 14:02:16,825 log Not Found: /media/news/10.jpg
 WARNING 2026-09-17 14:02:19,650 log Not Found: /media/news/7.jpg
 INFO 2026-09-17 14:32:04,520 autoreload Watching for file changes with StatReloader
 INFO 2026-09-17 15:56:51,059 autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 16:54:07,668 autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 16:58:47,520 autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:38:13,568 autoreload Watching for file changes with StatReloader
+INFO 2026-09-17 21:38:35,078 autoreload Watching for file changes with StatReloader
+WARNING 2026-09-17 21:38:43,610 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-09-17 21:38:43,612 log Not Found: /apple-touch-icon.png
+WARNING 2026-09-17 21:38:43,614 log Not Found: /favicon.ico
+INFO 2026-09-18 11:43:25,329 autoreload Watching for file changes with StatReloader
+INFO 2026-09-18 11:53:09,718 autoreload Watching for file changes with StatReloader
+WARNING 2026-09-18 11:54:49,658 log Not Found: /apple-touch-icon.png
+WARNING 2026-09-18 11:54:49,661 log Not Found: /favicon.ico
+WARNING 2026-09-18 11:54:49,663 log Not Found: /apple-touch-icon-precomposed.png
+INFO 2026-09-25 15:41:02,722 autoreload Watching for file changes with StatReloader
+WARNING 2026-09-25 15:41:16,250 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-09-25 15:41:16,252 log Not Found: /apple-touch-icon.png
+WARNING 2026-09-25 15:41:16,253 log Not Found: /favicon.ico
+WARNING 2026-09-25 15:41:16,256 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-09-25 15:41:16,351 log Not Found: /apple-touch-icon.png
+WARNING 2026-09-25 15:41:16,417 log Not Found: /favicon.ico
+INFO 2026-10-01 21:19:43,900 autoreload Watching for file changes with StatReloader
+INFO 2026-10-01 21:19:57,496 autoreload Watching for file changes with StatReloader
+INFO 2026-10-02 10:28:54,178 autoreload Watching for file changes with StatReloader
+WARNING 2026-10-02 10:31:26,786 log Not Found: /favicon.ico
+WARNING 2026-10-02 10:31:37,161 log Not Found: /favicon.ico
+WARNING 2026-10-02 10:39:38,389 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-10-02 10:39:38,397 log Not Found: /favicon.ico
+WARNING 2026-10-02 10:39:38,393 log Not Found: /apple-touch-icon.png
+INFO 2026-10-02 11:54:22,037 autoreload Watching for file changes with StatReloader
+WARNING 2026-10-02 20:09:26,117 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-10-02 20:09:26,120 log Not Found: /apple-touch-icon.png
+WARNING 2026-10-02 20:09:26,122 log Not Found: /favicon.ico
+WARNING 2026-10-08 13:11:31,662 __init__ /Users/kategorbenko/.matplotlib is not a writable directory
+WARNING 2026-10-08 13:11:31,665 __init__ Matplotlib created a temporary cache directory at /var/folders/50/lr4y6p7575q83cpsj02qhrfc0000gn/T/matplotlib-vdjj6tjj because there was an issue with the default path (/Users/kategorbenko/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+WARNING 2026-10-08 13:11:36,695 font_manager Matplotlib is building the font cache; this may take a moment.
+INFO 2026-10-08 13:11:40,328 font_manager Failed to extract font properties from /System/Library/Fonts/Apple Color Emoji.ttc: Could not set the fontsize (invalid pixel size; error code 0x17)
+INFO 2026-10-08 13:11:40,455 font_manager Failed to extract font properties from /System/Library/Fonts/SFIndia.ttc: Can not load face (SFNT font table missing; error code 0x8e)
+INFO 2026-10-08 13:11:40,466 font_manager Failed to extract font properties from /System/Library/Fonts/Supplemental/NISC18030.ttf: Could not set the fontsize (invalid pixel size; error code 0x17)
+INFO 2026-10-08 13:11:40,550 font_manager Failed to extract font properties from /System/Library/Fonts/LastResort.otf: tuple indices must be integers or slices, not str
+INFO 2026-10-08 13:11:40,580 font_manager Failed to extract font properties from /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc: Can not load face (locations (loca) table missing; error code 0x90)
+INFO 2026-10-08 13:11:40,589 font_manager generated new fontManager
+WARNING 2026-10-08 13:11:48,857 __init__ /Users/kategorbenko/.matplotlib is not a writable directory
+WARNING 2026-10-08 13:11:48,857 __init__ Matplotlib created a temporary cache directory at /var/folders/50/lr4y6p7575q83cpsj02qhrfc0000gn/T/matplotlib-1d2air8o because there was an issue with the default path (/Users/kategorbenko/.matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+WARNING 2026-10-08 13:11:53,871 font_manager Matplotlib is building the font cache; this may take a moment.
+INFO 2026-10-08 13:11:57,003 font_manager Failed to extract font properties from /System/Library/Fonts/LastResort.otf: tuple indices must be integers or slices, not str
+INFO 2026-10-08 13:11:57,008 font_manager Failed to extract font properties from /System/Library/Fonts/SFIndia.ttc: Can not load face (SFNT font table missing; error code 0x8e)
+INFO 2026-10-08 13:11:57,014 font_manager Failed to extract font properties from /System/Library/Fonts/Supplemental/NISC18030.ttf: Could not set the fontsize (invalid pixel size; error code 0x17)
+INFO 2026-10-08 13:11:57,030 font_manager Failed to extract font properties from /System/Library/PrivateFrameworks/FontServices.framework/Resources/Reserved/PingFangUI.ttc: Can not load face (locations (loca) table missing; error code 0x90)
+INFO 2026-10-08 13:11:57,030 font_manager Failed to extract font properties from /System/Library/Fonts/Apple Color Emoji.ttc: Could not set the fontsize (invalid pixel size; error code 0x17)
+INFO 2026-10-08 13:11:57,043 font_manager generated new fontManager
+INFO 2026-10-08 13:11:57,403 views Админ admin (Покупатель) создал промокод: SAVE10
+WARNING 2026-10-08 13:11:58,194 log Not Found: /orders/dashboard/
+INFO 2026-10-08 13:11:58,387 views Товар New Product создан администратором admin (Покупатель)
+INFO 2026-10-08 13:11:58,389 views Товар удален админом admin (Покупатель)
+WARNING 2026-10-08 13:11:59,859 views Несанкционированный доступ к списку клиентов: buyer (Покупатель)
+WARNING 2026-10-08 13:11:59,859 log Forbidden: /users/clients/
+INFO 2026-10-08 13:12:00,230 views Пользователь вышел из системы.
+INFO 2026-10-08 13:12:00,605 views Пользователь testuser успешно вошел в систему.
+INFO 2026-10-08 13:12:00,606 views Пользователь вышел из системы.
+INFO 2026-10-08 13:12:53,403 autoreload Watching for file changes with StatReloader
+INFO 2026-10-22 23:22:47,733 autoreload Watching for file changes with StatReloader
+WARNING 2026-10-22 23:23:03,251 log Not Found: /favicon.ico
+WARNING 2026-10-22 23:23:03,253 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-10-22 23:23:03,256 log Not Found: /apple-touch-icon.png
+WARNING 2026-10-22 23:23:04,396 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-10-22 23:23:04,401 log Not Found: /apple-touch-icon.png
+WARNING 2026-10-22 23:23:04,405 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-10-22 23:23:04,407 log Not Found: /favicon.ico
+WARNING 2026-10-22 23:23:04,474 log Not Found: /apple-touch-icon.png
+INFO 2026-10-28 11:41:38,033 autoreload Watching for file changes with StatReloader
+INFO 2026-10-28 15:07:03,451 autoreload Watching for file changes with StatReloader
+WARNING 2026-10-30 00:25:03,480 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 00:25:03,481 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 00:25:03,493 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 00:25:04,872 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 00:25:05,422 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 00:25:11,066 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 00:25:11,248 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 00:43:18,621 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 00:43:18,623 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 00:43:18,631 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 00:43:19,369 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 00:43:20,396 log Not Found: /media/news/8.jpg
+INFO 2026-10-30 00:48:11,153 autoreload Watching for file changes with StatReloader
+WARNING 2026-10-30 10:12:18,240 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:12:18,242 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:18,243 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:12:18,259 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:12:18,843 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:12:19,655 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:12:19,838 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:12:23,999 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:26,911 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:26,914 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:12:26,912 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:12:26,919 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:12:27,600 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:12:44,422 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:12:44,781 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:12:53,874 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:12:53,875 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:53,887 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:12:55,787 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:12:55,789 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:55,799 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:12:57,293 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:12:57,295 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:12:57,300 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:12:58,526 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:12:58,600 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:12:59,661 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:13:00,152 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:13:09,721 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:13:09,723 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:13:09,729 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:13:30,393 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:13:30,395 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:13:30,400 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:13:31,442 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:13:32,103 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:13:59,851 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:13:59,852 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:13:59,863 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:14:00,921 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:14:01,191 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:14:01,273 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:14:01,765 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:14:04,717 log Not Found: /media/news/5.jpg
+INFO 2026-10-30 10:14:50,539 views Пользователь kate успешно вошел в систему.
+WARNING 2026-10-30 10:15:05,225 log Forbidden (CSRF token from POST incorrect.): /users/login/
+INFO 2026-10-30 10:15:11,689 views Пользователь kate успешно вошел в систему.
+WARNING 2026-10-30 10:15:21,699 log Forbidden (CSRF token from POST incorrect.): /users/login/
+INFO 2026-10-30 10:15:39,771 views Пользователь kate успешно вошел в систему.
+WARNING 2026-10-30 10:16:21,685 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:16:22,327 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:16:22,428 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:17:06,112 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:17:06,945 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:17:07,036 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:17:07,187 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:17:07,320 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:17:07,361 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:17:07,409 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:17:55,754 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:17:55,756 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:17:56,245 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:17:56,672 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:17:56,764 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:26:58,239 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:26:58,240 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:26:58,700 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:26:59,159 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:26:59,354 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:26:59,641 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:26:59,700 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:28:01,449 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:29:39,556 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:29:39,639 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:29:47,225 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:30:24,260 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:30:26,798 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:30:27,542 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:30:27,675 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:30:27,882 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:30:29,050 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:30:29,142 log Not Found: /media/news/10.jpg
+WARNING 2026-10-30 10:31:13,873 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:31:13,875 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:31:13,876 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:31:13,887 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:31:14,484 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:31:14,568 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:31:35,466 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:31:35,467 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:31:35,469 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:31:35,478 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:31:36,055 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:31:36,114 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:31:57,381 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:31:57,382 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:31:57,387 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:31:57,923 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:31:58,022 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:31:58,131 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:32:20,914 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:32:20,916 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:32:20,931 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:32:21,603 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:32:21,702 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:33:03,290 log Not Found: /media/news/5.jpg
+WARNING 2026-10-30 10:33:03,292 log Not Found: /media/news/6.jpg
+WARNING 2026-10-30 10:33:03,293 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:33:03,301 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:33:03,309 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:33:08,522 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:33:08,531 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:33:08,539 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:39:23,583 log Not Found: /media/news/4.jpg
+WARNING 2026-10-30 10:39:23,590 log Not Found: /media/news/7.jpg
+WARNING 2026-10-30 10:39:26,089 log Not Found: /media/news/8.jpg
+WARNING 2026-10-30 10:39:26,220 log Not Found: /media/news/9.jpg
+WARNING 2026-10-30 10:39:26,362 log Not Found: /media/news/10.jpg
+INFO 2026-11-18 15:53:06,152 autoreload Watching for file changes with StatReloader

@@ -11,6 +11,9 @@
         <p>Часто задаваемые вопросы (<abbr title="Frequently Asked Questions">FAQ</abbr>) о бытовой химии и нашем магазине.</p>
     </header>
 
+
+
+
     {% if user.is_superuser %}
     <section aria-labelledby="add-term-heading">
         <h2 id="add-term-heading">Добавить новый термин (админ)</h2>
@@ -24,7 +27,7 @@
                 </p>
                 <p>
                     <label for="definition">Определение / Ответ:</label>
-                    <textarea name="definition" id="definition" rows="3" required minlength="10"></textarea>
+                    <textarea   name="definition" id="definition" rows="3" required minlength="10"></textarea>
                 </p>
                 <button type="submit" class="btn btn-primary">Добавить</button>
             </fieldset>

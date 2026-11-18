@@ -26,35 +26,35 @@
 
     <section aria-labelledby="staff-heading">
         <h2 id="staff-heading">Наши сотрудники</h2>
-        <div class="contacts-grid">
+        <div class="contacts-flex">
             {% for c in contacts %}
             <article class="contact-card" itemscope itemtype="https://schema.org/Person" data-contact-id="{{ c.id }}">
                 <figure>
                     {% if c.photo %}
                         <img src="{{ c.photo.url }}" alt="Фото {{ c.employee.get_full_name }}" width="120" height="120" class="responsive" itemprop="image">
                     {% else %}
-                        <img src="{% static 'images/product-placeholder.svg' %}" alt="Фото {{ c.employee.get_full_name }}" width="120" height="120">
+                        <img src="{% static 'images/product.png' %}" alt="Фото {{ c.employee.get_full_name }}" width="120" height="120">
                     {% endif %}
-                    <figcaption>
-                        <h3 itemprop="name">{{ c.employee.get_full_name }}</h3>
-                    </figcaption>
                 </figure>
-                <p><strong itemprop="jobTitle">{{ c.position }}</strong></p>
-                {% if c.job_description %}
-                <p itemprop="description">{{ c.job_description }}</p>
-                {% else %}
-                <p>Выполняет задачи в области <em>{{ c.position|lower }}</em>.</p>
-                {% endif %}
-                <ul>
-                    <li>Тел.: <a href="tel:{{ c.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" itemprop="telephone">{{ c.phone }}</a></li>
-                    <li>Email: <a href="mailto:{{ c.email }}" itemprop="email">{{ c.email }}</a></li>
-                </ul>
+                <div class="contact-info">
+                    <h3 itemprop="name">{{ c.employee.get_full_name }}</h3>
+                    <p><strong itemprop="jobTitle">{{ c.position }}</strong></p>
+                    {% if c.job_description %}
+                    <p itemprop="description">{{ c.job_description }}</p>
+                    {% else %}
+                    <p>Выполняет задачи в области <em>{{ c.position|lower }}</em>.</p>
+                    {% endif %}
+                    <ul>
+                        <li>Тел.: <a href="tel:{{ c.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" itemprop="telephone">{{ c.phone }}</a></li>
+                        <li>Email: <a href="mailto:{{ c.email }}" itemprop="email">{{ c.email }}</a></li>
+                    </ul>
+                </div>
             </article>
             {% empty %}
             <p>Информация о сотрудниках скоро будет добавлена.</p>
             {% endfor %}
         </div>
-    </section>
+    </section >
 
 </article>
 {% endblock %}

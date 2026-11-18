@@ -17,36 +17,38 @@
     <section aria-labelledby="active-promos-heading">
         <h2 id="active-promos-heading">Действующие акции</h2>
 
-        {% for promo in active_promos %}
-        <article id="promo-{{ promo.id }}" data-promo-id="{{ promo.id }}" data-active="true">
-            <h3 hidden>Промокод {{ promo.code }}</h3>
-            <dl>
-                <dt>Код:</dt>
-                <dd><code>{{ promo.code }}</code></dd>
-                <dt>Скидка:</dt>
-                <dd><strong>{{ promo.discount }}%</strong></dd>
-                <dt>Действует до:</dt>
-                <dd><time datetime="{{ promo.expiry_date|date:'Y-m-d' }}">{{ promo.expiry_date|date:"d.m.Y" }}</time></dd>
-            </dl>
-            {% if user.is_superuser %}
-            <p>
-                <a href="{% url 'promocode_edit' promo.id %}">Изменить</a> |
-                <a href="{% url 'promocode_delete' promo.id %}">Удалить</a>
-            </p>
-            {% endif %}
-            <hr>
-        </article>
-        {% empty %}
+        {% if active_promos %}
+        <ul class="promo-active-list">
+            {% for promo in active_promos %}
+            <li id="promo-{{ promo.id }}" data-promo-id="{{ promo.id }}" data-active="true">
+                <dl>
+                    <dt>Код:</dt>
+                    <dd><code>{{ promo.code }}</code></dd>
+                    <dt>Скидка:</dt>
+                    <dd><strong>{{ promo.discount }}%</strong></dd>
+                    <dt>Действует до:</dt>
+                    <dd><time datetime="{{ promo.expiry_date|date:'Y-m-d' }}">{{ promo.expiry_date|date:"d.m.Y" }}</time></dd>
+                </dl>
+                {% if user.is_superuser %}
+                <p>
+                    <a href="{% url 'promocode_edit' promo.id %}">Изменить</a> |
+                    <a href="{% url 'promocode_delete' promo.id %}">Удалить</a>
+                </p>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
         <p>Нет активных промокодов.</p>
-        {% endfor %}
+        {% endif %}
     </section>
 
     <section aria-labelledby="archive-heading">
         <h2 id="archive-heading">Архив</h2>
-        <ul>
+        <ul class="promo-archive-list">
             {% for promo in archive_promos %}
             <li data-promo-id="{{ promo.id }}" data-active="false">
-                <s><code>{{ promo.code }}</code></s> (Скидка {{ promo.discount }}%)
+                <code>{{ promo.code }}</code> (Скидка {{ promo.discount }}%)
                 {% if user.is_superuser %}
                 — <a href="{% url 'promocode_edit' promo.id %}">Восстановить/Править</a>
                 {% endif %}

@@ -10,31 +10,34 @@
     <header>
         <h1 itemprop="name">О нашей компании</h1>
         <p>Узнайте больше о <strong>«ХимТорг»</strong> — лидере рынка <em>бытовой химии</em> в Беларуси.</p>
+
+        <div class="user-note" contenteditable="true" spellcheck="true" title="Блок для ваших личных заметок">
+            <em>(Вы можете редактировать этот текст. Оставьте здесь свои заметки о нашей компании, браузер проверит орфографию).</em>
+        </div>
     </header>
 
     {% if company %}
     <section id="company-logo" aria-labelledby="logo-heading">
         <h2 id="logo-heading" hidden>Логотип компании</h2>
         <figure>
-
-                <img src="{% static 'images/logo.png' %}" alt="Логотип компании ХимТорг" class="responsive" width="300" itemprop="logo">
-
+            <img src="{% static 'images/logo.png' %}" alt="Логотип компании ХимТорг" class="responsive about-logo" width="300" itemprop="logo">
             <figcaption>Официальный логотип <abbr title="Закрытое акционерное общество">ЗАО</abbr> «ХимТорг»</figcaption>
         </figure>
     </section>
 
     <section id="company-about" aria-labelledby="about-heading">
         <h2 id="about-heading">О нас</h2>
-        <p itemprop="description">{{ company.about_text }}</p>
+        <div class="article-text">
+            <p itemprop="description">{{ company.about_text }}</p>
+        </div>
         <blockquote cite="#company-about">
             <p>Мы стремимся сделать каждый дом <mark>чище</mark> и <mark>уютнее</mark>.</p>
         </blockquote>
     </section>
 
-    <!-- Видео о компании -->
-    <section id="company-video" aria-labelledby="video-heading">
+    <section id="company-video" class="media-player" aria-labelledby="video-heading">
         <h2 id="video-heading">Видео о компании</h2>
-        
+
         {% if company.video_url %}
         <figure>
             <video controls width="640" height="360" poster="{% static 'images/banner1.svg' %}" preload="metadata" aria-label="Видеоролик о компании ХимТорг">
@@ -44,15 +47,13 @@
             </video>
             <figcaption>Видеопрезентация компании «ХимТорг»</figcaption>
         </figure>
-{% else %}
+        {% else %}
         <figure>
-            <!-- Встроенный плеер YouTube (ссылка вставлена корректно) -->
-            <iframe width="560" height="315" 
-                    src="https://www.youtube.com/embed/lXRkpZYCISs?si=9d3mALfzOl8kOoxV" 
-                    title="YouTube video player" 
-                    style="border: none;" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    referrerpolicy="strict-origin-when-cross-origin" 
+            <iframe width="560" height="315"
+                    src="https://www.youtube.com/embed/lXRkpZYCISs?si=9d3mALfzOl8kOoxV"
+                    title="YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen>
             </iframe>
             <figcaption>Видеопрезентация компании (встроенный плеер)</figcaption>
@@ -69,8 +70,7 @@
         </figure>
     </section>
 
-    <!-- История по годам -->
-    <section id="company-history" aria-labelledby="history-heading">
+    <section id="company-history" class="company-history" aria-labelledby="history-heading">
         <h2 id="history-heading">История успеха</h2>
         <ol reversed start="{{ company.history.count }}">
             {% for item in company.history.all|dictsort:"year" %}
@@ -84,74 +84,119 @@
         </ol>
     </section>
 
-    <!-- Реквизиты -->
     <section id="requisites" aria-labelledby="req-heading">
         <h2 id="req-heading">Реквизиты</h2>
-        <table class="data-table" aria-describedby="req-desc" style="border-collapse: collapse; width: 100%; max-width: 600px;">
-            <caption id="req-desc" style="caption-side: top; font-weight: bold; margin-bottom: 5px;">Юридические реквизиты ЗАО «ХимТорг»</caption>
+        <table class="data-table requisites-table" aria-describedby="req-desc">
+            <caption id="req-desc">Юридические реквизиты ЗАО «ХимТорг»</caption>
             <thead>
                 <tr>
-                    <th id="req-name" scope="col" style="text-align: left;">Параметр</th>
-                    <th id="req-value" scope="col" style="text-align: left;">Значение</th>
+                    <th id="req-name" scope="col">Параметр</th>
+                    <th id="req-value" scope="col">Значение</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <th id="r-unp" scope="row" headers="req-name" style="text-align: left; font-weight: normal;">УНП</th>
+                    <th id="r-unp" scope="row" headers="req-name">УНП</th>
                     <td headers="req-value r-unp">123456789</td>
                 </tr>
                 <tr>
-                    <th id="r-name" scope="row" headers="req-name" style="text-align: left; font-weight: normal;">Полное наименование</th>
+                    <th id="r-name" scope="row" headers="req-name">Полное наименование</th>
                     <td headers="req-value r-name">ЗАО «ХимТорг»</td>
                 </tr>
                 <tr>
-                    <th id="r-addr" scope="row" headers="req-name" style="text-align: left; font-weight: normal;">Юридический адрес</th>
+                    <th id="r-addr" scope="row" headers="req-name">Юридический адрес</th>
                     <td headers="req-value r-addr">220000, г. Минск, ул. Химическая, 1</td>
                 </tr>
                 <tr>
-                    <th id="r-bank" scope="row" headers="req-name" style="text-align: left; font-weight: normal;">Банковские реквизиты</th>
+                    <th id="r-bank" scope="row" headers="req-name">Банковские реквизиты</th>
                     <td headers="req-value r-bank">{{ company.requisites|linebreaksbr }}</td>
                 </tr>
             </tbody>
         </table>
     </section>
 
-    <!-- Сертификат -->
     <section id="certificate" aria-labelledby="cert-heading">
         <h2 id="cert-heading">Сертификат качества</h2>
-        {% if company.certificate_text %}
-        <pre role="region" aria-label="Текст сертификата качества">{{ company.certificate_text }}</pre>
-        {% else %}
-        <pre role="region" aria-label="Текст сертификата качества">
-╔══════════════════════════════════════════════════╗
-║           СЕРТИФИКАТ КАЧЕСТВА № 001              ║
-║                                                  ║
-║  Настоящим подтверждается, что продукция         ║
-║  ЗАО «ХимТорг» соответствует требованиям         ║
-║  ГОСТ и ТР ТС 009/2011 «О безопасности           ║
-║  парфюмерно-косметической продукции».            ║
-║                                                  ║
-║  Дата выдачи: 15.03.2025                         ║
-║  Действителен до: 15.03.2028                     ║
-║                                                  ║
-║  Подпись: _______________  Печать: [  ]          ║
-╚══════════════════════════════════════════════════╝
-        </pre>
-        {% endif %}
+        <div class="certificate" role="region" aria-label="Сертификат качества">
+            <h3>Сертификат качества № 001</h3>
+            <div class="cert-body">
+                {% if company.certificate_text %}
+                    {{ company.certificate_text|linebreaks }}
+                {% else %}
+                    <p>Настоящим подтверждается, что продукция ЗАО «ХимТорг» соответствует требованиям ГОСТ и ТР ТС 009/2011 «О безопасности парфюмерно-косметической продукции».</p>
+                    <p>Дата выдачи: 15.03.2025<br>Действителен до: 15.03.2028</p>
+                {% endif %}
+            </div>
+        </div>
         <p><a href="{% static 'documents/privacy-policy.txt' %}" download title="Скачать документ">Скачать документ о компании (TXT)</a></p>
+    </section>
+
+    <section id="feedback" class="feedback-section">
+        <h2>Свяжитесь с нами</h2>
+        <p>Используйте форму ниже для обратной связи или отклика на вакансию.</p>
+
+        <form action="#" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <fieldset>
+                <legend>Форма обратной связи</legend>
+                <p>
+                    <label for="full_name">Ваше имя (обязательное):</label>
+                    <input type="text" name="full_name" id="full_name" placeholder="Иван Иванов" required>
+                </p>
+
+                <p>
+                    <label for="secret_code">Секретный код клиента (необязательное):</label>
+                    <input type="password" name="secret_code" id="secret_code">
+                </p>
+
+                <p>
+                    <label for="age">Возраст (18–99, демо out-of-range):</label>
+                    <input type="number" name="age" id="age" min="18" max="99" value="25">
+                </p>
+
+                <p>
+                    <label for="disabled_demo">Заблокированное поле (демо):</label>
+                    <input type="text" name="disabled_demo" id="disabled_demo" value="Недоступно" disabled>
+                </p>
+
+                <p>Тема обращения:</p>
+                <p>
+                    <label><input type="radio" name="subject" value="feedback" checked> <span>Отзыв</span></label><br>
+                    <label><input type="radio" name="subject" value="vacancy"> <span>Вакансия</span></label>
+                </p>
+
+                <p><label><input type="checkbox" name="subscribe" value="yes"> <span>Подписаться на корпоративную рассылку</span></label></p>
+
+                <p>
+                    <label for="resume">Прикрепить резюме (до 5 МБ):</label>
+                    <input type="file" name="resume" id="resume" accept=".pdf,.doc,.docx">
+                </p>
+
+                <input type="hidden" name="form_id" value="about_page_form_01">
+
+                <p><input type="button" value="Проверить заполнение" onclick="alert('Все поля заполнены корректно!')"></p>
+            </fieldset>
+
+            <div class="form-actions">
+                <input type="submit" value="Отправить данные" class="btn btn-primary">
+                <input type="image" src="{% static 'images/favicon.png' %}" alt="Отправить графической кнопкой" width="30" height="30" title="Альтернативная кнопка отправки">
+                <input type="reset" value="Очистить форму" class="btn">
+            </div>
+        </form>
     </section>
 
     {% else %}
     <p>Информация о компании скоро будет добавлена.</p>
     {% endif %}
 
-    <nav aria-label="Навигация по разделу">
-        <ul>
+    <nav aria-label="Навигация по разделу" class="about-nav">
+        <ul class="unicode-list">
             <li><a href="#company-about">О нас</a></li>
             <li><a href="#company-video">Видео</a></li>
             <li><a href="#company-history">История</a></li>
             <li><a href="#requisites">Реквизиты</a></li>
             <li><a href="#certificate">Сертификат</a></li>
+            <li><a href="#feedback">Обратная связь</a></li>
         </ul>
     </nav>
 
