@@ -1,14 +1,14 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Контакты — ХимТорг{% endblock %}
+{% block title %}Контакты и таблица сотрудников (ЛР3) — ХимТорг{% endblock %}
 
 {% block content %}
 <article id="contacts-page" itemscope itemtype="https://schema.org/Organization">
 
     <header>
-        <h1>Контакты</h1>
-        <p>Свяжитесь с нами — мы всегда рады помочь!</p>
+        <h1>Контакты и таблица сотрудников</h1>
+        <p>Интерактивная таблица сотрудников из базы данных (ЛР3 Задание 3) с загрузкой с сервера, сортировкой, клиентской пагинацией, фильтрацией, валидацией и премированием.</p>
     </header>
 
     <section aria-labelledby="office-heading">
@@ -24,37 +24,128 @@
         <p>Режим работы: <time datetime="09:00">09:00</time> — <time datetime="18:00">18:00</time>, пн–пт</p>
     </section>
 
-    <section aria-labelledby="staff-heading">
-        <h2 id="staff-heading">Наши сотрудники</h2>
-        <div class="contacts-flex">
-            {% for c in contacts %}
-            <article class="contact-card" itemscope itemtype="https://schema.org/Person" data-contact-id="{{ c.id }}">
-                <figure>
-                    {% if c.photo %}
-                        <img src="{{ c.photo.url }}" alt="Фото {{ c.employee.get_full_name }}" width="120" height="120" class="responsive" itemprop="image">
-                    {% else %}
-                        <img src="{% static 'images/product.png' %}" alt="Фото {{ c.employee.get_full_name }}" width="120" height="120">
-                    {% endif %}
-                </figure>
-                <div class="contact-info">
-                    <h3 itemprop="name">{{ c.employee.get_full_name }}</h3>
-                    <p><strong itemprop="jobTitle">{{ c.position }}</strong></p>
-                    {% if c.job_description %}
-                    <p itemprop="description">{{ c.job_description }}</p>
-                    {% else %}
-                    <p>Выполняет задачи в области <em>{{ c.position|lower }}</em>.</p>
-                    {% endif %}
-                    <ul>
-                        <li>Тел.: <a href="tel:{{ c.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}" itemprop="telephone">{{ c.phone }}</a></li>
-                        <li>Email: <a href="mailto:{{ c.email }}" itemprop="email">{{ c.email }}</a></li>
-                    </ul>
+    <!-- Интерактивная таблица Контакты -->
+    <section id="contacts-js-section" aria-labelledby="staff-table-heading">
+        <h2 id="staff-table-heading">Таблица сотрудников компании «ХимТорг»</h2>
+
+        <div class="contacts-toolbar">
+            <div class="contacts-filter-box">
+                <label for="contacts-filter-input">Фильтрация по подстроке:</label>
+                <div class="filter-controls">
+                    <input type="text" id="contacts-filter-input" placeholder="Введите ФИО, должность, телефон или email…">
+                    <button type="button" id="contacts-filter-btn" class="btn btn-primary">Найти</button>
+                    <button type="button" id="contacts-filter-reset-btn" class="btn btn-warning">Сбросить</button>
                 </div>
-            </article>
-            {% empty %}
-            <p>Информация о сотрудниках скоро будет добавлена.</p>
-            {% endfor %}
+            </div>
+
+            <div class="contacts-action-buttons">
+                <button type="button" id="toggle-add-contact-btn" class="btn btn-success" aria-expanded="false">
+                    + Добавить сотрудника
+                </button>
+                <button type="button" id="award-contacts-btn" class="btn btn-primary">
+                    🏆 Премировать выбранных
+                </button>
+            </div>
         </div>
-    </section >
+
+        <!-- Выпадающая форма добавления сотрудника с валидацией URL и телефона -->
+        <div id="add-contact-dropdown" class="add-contact-dropdown" hidden>
+            <h3>Добавление нового сотрудника в таблицу</h3>
+            <form id="add-contact-form" novalidate onsubmit="return false;">
+                <div class="add-contact-grid">
+                    <div>
+                        <label for="new-contact-name">ФИО сотрудника *</label>
+                        <input type="text" id="new-contact-name" placeholder="Борисов Борис Борисович" required>
+                    </div>
+                    <div>
+                        <label for="new-contact-url">URL страницы / фото сотрудника (http(s)://... .php или .html) *</label>
+                        <input type="text" id="new-contact-url" placeholder="http://site.ru/index.php" required>
+                    </div>
+                    <div>
+                        <label for="new-contact-job">Описание выполняемых работ *</label>
+                        <input type="text" id="new-contact-job" placeholder="Контроль поставок и работа с клиентами" required>
+                    </div>
+                    <div>
+                        <label for="new-contact-phone">Телефон (+375 или 8...) *</label>
+                        <input type="text" id="new-contact-phone" placeholder="+375 (29) 111-22-33" required>
+                    </div>
+                    <div>
+                        <label for="new-contact-email">Электронная почта (Email) *</label>
+                        <input type="email" id="new-contact-email" placeholder="borisov@himtorg.by" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="submit-new-contact-btn" class="btn btn-success" disabled>
+                        Добавить в таблицу
+                    </button>
+                </div>
+                <!-- Блок вывода результата проверки валидности URL и телефона ниже формы -->
+                <div id="contact-validation-result" class="validation-result-box" aria-live="polite">
+                    Заполните все поля формы. URL должен начинаться с <code>http://</code> или <code>https://</code> и заканчиваться на <code>.php</code> или <code>.html</code>. Телефон должен соответствовать формату РБ (<code>+375</code> или <code>8</code>).
+                </div>
+            </form>
+        </div>
+
+        <!-- Индикатор текущего направления сортировки -->
+        <div class="sort-status-bar" id="contacts-sort-status" aria-live="polite">
+            Направление сортировки: <strong>не задано (нажмите на заголовок столбца для сортировки)</strong>
+        </div>
+
+        <!-- Прелоадер ЛР2 для операций таблицы -->
+        <div id="contacts-table-preloader" class="page-preloader table-preloader" role="status" aria-label="Загрузка данных таблицы" hidden>
+            <p id="contacts-preloader-msg">Выполнение операции…</p>
+            <div class="preloader-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+        </div>
+
+        <!-- Таблица Контакты -->
+        <div class="table-responsive-wrap">
+            <table id="contacts-data-table" class="data-table contacts-interactive-table">
+                <caption>Список сотрудников ЗАО «ХимТорг» (кликните по заголовку для сортировки, по строке — для просмотра карточки)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-checkbox">
+                            <input type="checkbox" id="select-all-contacts" title="Выбрать всех на странице" aria-label="Выбрать всех сотрудников">
+                        </th>
+                        <th scope="col">Фото</th>
+                        <th scope="col" class="sortable-th" data-sort-field="full_name" tabindex="0" role="button">
+                            ФИО <span class="sort-icon" data-icon-for="full_name">⇅</span>
+                        </th>
+                        <th scope="col" class="sortable-th" data-sort-field="job_description" tabindex="0" role="button">
+                            Описание выполняемых работ <span class="sort-icon" data-icon-for="job_description">⇅</span>
+                        </th>
+                        <th scope="col" class="sortable-th" data-sort-field="phone" tabindex="0" role="button">
+                            Телефон <span class="sort-icon" data-icon-for="phone">⇅</span>
+                        </th>
+                        <th scope="col" class="sortable-th" data-sort-field="email" tabindex="0" role="button">
+                            Почта <span class="sort-icon" data-icon-for="email">⇅</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="contacts-table-body">
+                    <tr>
+                        <td colspan="6">Загрузка сотрудников с сервера…</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Клиентская пагинация (максимум 3 элемента на страницу) -->
+        <nav id="contacts-pagination" class="pagination-nav" aria-label="Постраничная навигация таблицы сотрудников"></nav>
+
+        <!-- Блок вывода значений полей по клику на строку таблицы -->
+        <div id="contact-row-details" class="contact-details-panel" aria-live="polite" hidden>
+            <h3>Подробная информация о выбранном сотруднике</h3>
+            <div id="contact-row-details-content" class="contact-details-body"></div>
+        </div>
+
+        <!-- Блок вывода сгенерированного текста премирования под таблицей -->
+        <div id="contact-award-output" class="contact-award-panel" aria-live="polite" hidden>
+            <h3>Приказ о премировании сотрудников</h3>
+            <p id="contact-award-text"></p>
+        </div>
+    </section>
 
 </article>
 {% endblock %}

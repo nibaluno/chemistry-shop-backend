@@ -22,7 +22,6 @@
         </div>
     </section>
 
-    <!-- cmd G -->
     <section id="company-logo" aria-labelledby="logo-heading" itemscope itemtype="https://schema.org/Organization">
         <h2 id="logo-heading">Логотип компании</h2>
         <figure>
@@ -36,54 +35,148 @@
     </section>
 
     <section id="banners" aria-labelledby="banners-heading">
-        <h2 id="banners-heading">Акции и спецпредложения</h2>
-        <div class="banner-carousel" role="region" aria-label="Рекламные баннеры">
-            <figure id="banner-1">
-                <picture>
-                    <source media="(max-width: 768px)" srcset="{% static 'images/banner1.png' %}">
-                    <img src="{% static 'images/banner2.png' %}" alt="Скидки до 30% на бытовую химию" class="responsive" width="800" height="280" loading="eager">
-                </picture>
-                <figcaption>Скидки до 30% на всю бытовую химию — было <del>100%</del>, стало <ins>70%</ins> цены<small><sup>*</sup></small></figcaption>
-            </figure>
-            <figure id="banner-2">
-                <picture>
-                    <source media="(max-width: 768px)" srcset="{% static 'images/banner2.png' %}">
-                    <img src="{% static 'images/banner2.png' %}" alt="Эко-средства для уборки" class="responsive" width="800" height="280" loading="lazy">
-                </picture>
-                <figcaption>Эко-средства — безопасно для семьи и формулы H<sub>2</sub>O</figcaption>
-            </figure>
-            <figure id="banner-3">
-                <picture>
-                    <source media="(max-width: 768px)" srcset="{% static 'images/banner3.png' %}">
-                    <img src="{% static 'images/banner3.png' %}" alt="Бесплатная доставка от 50 BYN" class="responsive" width="800" height="280" loading="lazy">
-                </picture>
-                <figcaption>Бесплатная доставка при заказе от 50 BYN — нажмите <kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>K</kbd> для поиска<wbr>товаров</figcaption>
-            </figure>
+        <h2 id="banners-heading">Акции и спецпредложения (Слайдер JS на классах)</h2>
+
+        <div id="js-banner-slider" class="js-slider-container" role="region" aria-label="Интерактивный слайдер баннеров">
+            <div class="js-slider-viewport">
+                <div class="js-slider-counter" id="slider-counter">1 / 3</div>
+
+                <div class="js-slide active" data-index="0">
+                    <a href="{% url 'product_list' %}" class="js-slide-link" title="Перейти в каталог товаров по акции">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="{% static 'images/banner1.png' %}">
+                            <img src="{% static 'images/banner1.png' %}" alt="Скидки до 30% на бытовую химию" class="responsive" width="800" height="320">
+                        </picture>
+                        <div class="js-slide-caption">Скидки до 30% на всю бытовую химию — нажмите для перехода в каталог</div>
+                    </a>
+                </div>
+
+                <div class="js-slide" data-index="1">
+                    <a href="{% url 'promocodes' %}" class="js-slide-link" title="Перейти к промокодам и купонам">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="{% static 'images/banner2.png' %}">
+                            <img src="{% static 'images/banner2.png' %}" alt="Эко-средства для уборки" class="responsive" width="800" height="320">
+                        </picture>
+                        <div class="js-slide-caption">Эко-средства для уборки дома — безопасно для семьи (промокоды внутри)</div>
+                    </a>
+                </div>
+
+                <div class="js-slide" data-index="2">
+                    <a href="{% url 'about' %}" class="js-slide-link" title="Узнать подробнее о компании и доставке">
+                        <picture>
+                            <source media="(max-width: 768px)" srcset="{% static 'images/banner3.png' %}">
+                            <img src="{% static 'images/banner3.png' %}" alt="Бесплатная доставка от 50 BYN" class="responsive" width="800" height="320">
+                        </picture>
+                        <div class="js-slide-caption">Бесплатная доставка при заказе от 50 BYN по всей Беларуси — подробнее о нас</div>
+                    </a>
+                </div>
+
+                <button type="button" class="js-slider-prev" id="slider-prev-btn" aria-label="Предыдущий слайд">&#10094;</button>
+                <button type="button" class="js-slider-next" id="slider-next-btn" aria-label="Следующий слайд">&#10095;</button>
+            </div>
+
+            <div class="js-slider-pagination" id="slider-pagination" role="tablist" aria-label="Пагинация слайдера"></div>
+        </div>
+
+    
+        <details class="slider-admin-panel" {% if user.is_superuser %}open{% endif %}>
+            <summary>⚙️ Панель администратора: настройка параметров слайдера (ЛР3 Задание 1)</summary>
+            <form id="slider-config-form" class="slider-config-form" onsubmit="return false;">
+                <div class="slider-config-grid">
+                    <label>
+                        <span>Интервал ротации (delay, сек.):</span>
+                        <input type="number" id="slider-opt-delay" min="1" max="60" step="1" value="5">
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="slider-opt-loop" checked>
+                        <span>loop — листать по кругу</span>
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="slider-opt-navs" checked>
+                        <span>navs — вывод стрелочек</span>
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="slider-opt-pags" checked>
+                        <span>pags — вывод пагинации</span>
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="slider-opt-auto" checked>
+                        <span>auto — автопереключение</span>
+                    </label>
+                    <label class="checkbox-inline">
+                        <input type="checkbox" id="slider-opt-hover" checked>
+                        <span>stopMouseHover — пауза при наведении</span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="slider-apply-btn" class="btn btn-primary">Применить настройки слайдера</button>
+                    <span id="slider-status-msg" class="slider-status-msg" aria-live="polite"></span>
+                </div>
+            </form>
+        </details>
+    </section>
+
+    <!-- Задание 11 ЛР3 (Вариант 10 — Магазин бытовой химии): Корзина с падающими в нее товарами бытовой химии при скроллинге -->
+    <section id="scroll-animation-section" class="scroll-anim-section" aria-labelledby="scroll-anim-heading">
+        <h2 id="scroll-anim-heading">Интерактивная корзина «ХимТорг» (Анимация при скроллинге — Вариант 10)</h2>
+        <p>Прокручивайте страницу вниз и вверх: товары бытовой химии плавно падают в покупательскую корзину при прокрутке вниз и возвращаются обратно при прокрутке вверх.</p>
+
+        <div class="scroll-basket-stage" id="scroll-basket-stage">
+            <div class="falling-chem-item" data-start-x="10" data-start-y="10" data-end-x="36" data-end-y="185" data-rot="-18">
+                <img src="{% static 'images/product.png' %}" alt="Persil Color" width="60" height="60">
+                <span>Persil 3кг</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="25" data-start-y="5" data-end-x="42" data-end-y="190" data-rot="15">
+                <img src="{% static 'images/product.png' %}" alt="Fairy Platinum" width="60" height="60">
+                <span>Fairy 900мл</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="45" data-start-y="15" data-end-x="48" data-end-y="182" data-rot="-10">
+                <img src="{% static 'images/product.png' %}" alt="Domestos Ultra" width="60" height="60">
+                <span>Domestos</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="65" data-start-y="8" data-end-x="54" data-end-y="188" data-rot="20">
+                <img src="{% static 'images/product.png' %}" alt="Ariel Alpine" width="60" height="60">
+                <span>Ariel 2.4кг</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="82" data-start-y="12" data-end-x="60" data-end-y="184" data-rot="-22">
+                <img src="{% static 'images/product.png' %}" alt="Mr. Proper" width="60" height="60">
+                <span>Mr. Proper</span>
+            </div>
+
+            <div class="chem-basket" id="chem-basket">
+                <div class="chem-basket-handle"></div>
+                <div class="chem-basket-body">
+                    <span class="chem-basket-title">🧺 Корзина «ХимТорг»</span>
+                    <span class="chem-basket-count" id="chem-basket-progress">Наполнение: 0%</span>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Каталог товаров -->
+    <!-- Каталог товаров (Задание 6: эффект объёма/3D при наведении) -->
     <section id="catalog" aria-labelledby="catalog-heading">
         <h2 id="catalog-heading">Каталог товаров</h2>
-        <p>Ознакомьтесь с нашим <a href="{% url 'product_list' %}" title="Полный каталог товаров">полным каталогом</a> или выберите из популярных позиций:</p>
+        <p>Ознакомьтесь с нашим <a href="{% url 'product_list' %}" title="Полный каталог товаров">полным каталогом с пагинацией</a> или наведите курсор на карточку для 3D-эффекта объёма:</p>
 
         <div class="catalog-grid">
             {% for product in products %}
-            <article class="product-card" itemscope itemtype="https://schema.org/Product" data-product-id="{{ product.id }}">
-                <h3 itemprop="name">{{ product.name }}</h3>
-                <figure>
-                    {% if product.photo %}
-                        <img src="{{ product.photo.url }}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy" itemprop="image">
-                    {% else %}
-                        <img src="{% static 'images/product.png' %}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy">
-                    {% endif %}
-                </figure>
-                <p>Категория: <em>{{ product.category.name }}</em></p>
-                <p>Цена: <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                    <span itemprop="price">{{ product.price }}</span>
-                    <span itemprop="priceCurrency" content="BYN">руб.</span>
-                </strong></p>
-                <p><a href="{% url 'product_detail' pk=product.pk %}" title="Подробнее о {{ product.name }}" itemprop="url">Подробнее →</a></p>
+            <article class="product-card tilt-card" itemscope itemtype="https://schema.org/Product" data-product-id="{{ product.id }}">
+                <div class="tilt-card-inner">
+                    <h3 itemprop="name">{{ product.name }}</h3>
+                    <figure>
+                        {% if product.photo %}
+                            <img src="{{ product.photo.url }}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy" itemprop="image">
+                        {% else %}
+                            <img src="{% static 'images/product.png' %}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy">
+                        {% endif %}
+                    </figure>
+                    <p>Категория: <em>{{ product.category.name }}</em></p>
+                    <p>Цена: <strong itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+                        <span itemprop="price">{{ product.price }}</span>
+                        <span itemprop="priceCurrency" content="BYN">руб.</span>
+                    </strong></p>
+                    <p><a href="{% url 'product_detail' pk=product.pk %}" class="btn btn-primary" title="Подробнее о {{ product.name }}" itemprop="url">Подробнее →</a></p>
+                </div>
             </article>
             {% empty %}
             <p>Товары скоро появятся в каталоге.</p>
@@ -155,7 +248,7 @@
         </p>
     </section>
 
-<!-- Таблица -->
+    <!-- Таблица -->
     <section id="price-table" aria-labelledby="table-heading">
         <h2 id="table-heading">Сравнение популярных категорий</h2>
         <table class="data-table" aria-describedby="table-desc">
@@ -182,10 +275,10 @@
                     <th id="r2-cat" scope="row" headers="th-cat">Гели</th>
                     <td headers="th-sales th-qty r2-cat">980</td>
                     <td headers="th-sales th-rev r2-cat">14 700.00</td>
-                    <td  headers="th-rating r2-cat">4.6</td>
+                    <td headers="th-rating r2-cat">4.6</td>
                 </tr>
                 <tr>
-                    <th  id="r3-cat" scope="row" headers="th-cat">Средства для посуды</th>
+                    <th id="r3-cat" scope="row" headers="th-cat">Средства для посуды</th>
                     <td headers="th-sales th-qty r3-cat">2 100</td>
                     <td headers="th-sales th-rev r3-cat">21 000.00</td>
                     <td headers="th-rating r3-cat">4.9</td>
@@ -246,6 +339,7 @@ final = calculate_discount(100, 15)  # 85.0</code></pre>
         <h2>Каталог быстрых ссылок</h2>
         <ul class="unicode-list">
             <li><a href="#banners">К баннерам</a></li>
+            <li><a href="#scroll-animation-section">К корзине со скролл-анимацией</a></li>
             <li><a href="#catalog">К каталогу</a></li>
             <li><a href="#partners">К партнёрам</a></li>
             <li><a href="#price-table">К таблице</a></li>

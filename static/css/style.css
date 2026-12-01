@@ -98,11 +98,12 @@ button[type="submit"], input[type="submit"] { font-weight: 600; }
 .logo-link img { height: 48px; width: auto; }
 
 /* --- Псевдоклассы ссылок --- */
-a:link { color: var(--color-primary); transition: color 0.2s; }
-a:visited { color: #6a1b9a; }
-a:hover { color: var(--color-accent); text-decoration: underline; }
-a:active { color: #c62828; }
+a:link:not(.btn) { color: var(--color-primary); transition: color 0.2s; }
+a:visited:not(.btn) { color: #6a1b9a; }
+a:hover:not(.btn) { color: var(--color-accent); text-decoration: underline; }
+a:active:not(.btn) { color: #c62828; }
 a:focus { outline: 2px dashed var(--color-accent); outline-offset: 2px; }
+a.btn, a.btn:link, a.btn:visited, a.btn:hover, a.btn:active { color: #ffffff !important; text-decoration: none; }
 
 .nav-horizontal ul {
     list-style: none;
@@ -897,6 +898,9 @@ form input[type="radio"]:checked { accent-color: var(--color-primary); }
     margin-top: 1rem;
     background: #263238;
     color: #eceff1;
+}
+.page-preloader[hidden] {
+    display: none !important;
 }
 .page-preloader p {
     margin: 0 0 1rem;

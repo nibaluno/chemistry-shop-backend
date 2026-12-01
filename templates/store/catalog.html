@@ -8,11 +8,11 @@
 
     <header>
         <h1>Каталог бытовой химии</h1>
-        <p>Широкий ассортимент <em>моющих средств</em>, <em>порошков</em> и <em>аксессуаров</em> для дома.</p>
+        <p>Широкий ассортимент <em>моющих средств</em>, <em>порошков</em> и <em>аксессуаров</em> для дома (не менее 10 товаров, клиентская пагинация и 3D-эффект объёма при наведении).</p>
     </header>
 
     <section aria-labelledby="search-heading">
-        <h2 id="search-heading">Поиск и сортировка</h2>
+        <h2 id="search-heading">Поиск, сортировка и количество на странице</h2>
         <form method="get" novalidate>
             <fieldset>
                 <legend>Фильтры</legend>
@@ -36,6 +36,18 @@
                 <a href="{% url 'product_list' %}" class="btn btn-warning">Сбросить</a>
             </fieldset>
         </form>
+
+        <!-- Задание 5 ЛР3: выбор количества элементов для отображения на странице (по умолчанию макс. 3) -->
+        <div class="catalog-pagination-controls">
+            <label for="catalog-page-size">Количество товаров на странице (ЛР3 Задание 5):</label>
+            <select id="catalog-page-size" aria-label="Количество товаров на странице">
+                <option value="2">2 товара</option>
+                <option value="3" selected>3 товара (по заданию)</option>
+                <option value="5">5 товаров</option>
+                <option value="10">10 товаров</option>
+            </select>
+            <span id="catalog-pagination-summary" class="pagination-summary"></span>
+        </div>
     </section>
 
     {% if user.is_superuser %}
@@ -44,33 +56,38 @@
 
     <section aria-labelledby="products-heading">
         <h2 id="products-heading">Товары</h2>
-        <div class="catalog-grid">
+        <div class="catalog-grid" id="catalog-products-grid">
             {% for product in products %}
-            <article class="product-card" itemscope itemtype="https://schema.org/Product" data-product-id="{{ product.id }}">
-                <h3 itemprop="name">{{ product.name }}</h3>
-                <figure>
-                    {% if product.photo %}
-                        <img src="{{ product.photo.url }}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy" itemprop="image">
-                    {% else %}
-                        <img src="{% static 'images/product.png' %}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy">
+            <article class="product-card tilt-card catalog-paginated-item" itemscope itemtype="https://schema.org/Product" data-product-id="{{ product.id }}">
+                <div class="tilt-card-inner">
+                    <h3 itemprop="name">{{ product.name }}</h3>
+                    <figure>
+                        {% if product.photo %}
+                            <img src="{{ product.photo.url }}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy" itemprop="image">
+                        {% else %}
+                            <img src="{% static 'images/product.png' %}" alt="{{ product.name }}" class="responsive" width="200" height="150" loading="lazy">
+                        {% endif %}
+                    </figure>
+                    <p>Категория: {{ product.category.name }}</p>
+                    <p>Цена: <strong>{{ product.price }} руб.</strong></p>
+                    <p>
+                        <a href="{% url 'product_detail' pk=product.pk %}" class="btn btn-primary" title="Подробнее о {{ product.name }}">Подробнее</a>
+                    </p>
+                    {% if user.is_superuser %}
+                    <p>
+                        <a href="{% url 'product_edit' product.id %}">Редактировать</a> |
+                        <a href="{% url 'product_delete' product.id %}">Удалить</a>
+                    </p>
                     {% endif %}
-                </figure>
-                <p>Категория: {{ product.category.name }}</p>
-                <p>Цена: <strong>{{ product.price }} руб.</strong></p>
-                <p>
-                    <a href="{% url 'product_detail' pk=product.pk %}" class="btn btn-primary" title="Подробнее о {{ product.name }}">Подробнее</a>
-                </p>
-                {% if user.is_superuser %}
-                <p>
-                    <a href="{% url 'product_edit' product.id %}">Редактировать</a> |
-                    <a href="{% url 'product_delete' product.id %}">Удалить</a>
-                </p>
-                {% endif %}
+                </div>
             </article>
             {% empty %}
             <p>Товары не найдены.</p>
             {% endfor %}
         </div>
+
+        <!-- Пользовательская навигация для перехода по страницам каталога -->
+        <nav id="catalog-pagination-nav" class="pagination-nav" aria-label="Постраничная навигация каталога товаров"></nav>
     </section>
 
 </article>

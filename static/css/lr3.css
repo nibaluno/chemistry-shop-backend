@@ -1,0 +1,182 @@
+/* =========================================================================
+ * ЛР 3 JS (Вариант 10) — Компактные стили всех заданий
+ * ========================================================================= */
+
+/* Контрастный белый текст для всех кнопок и ссылок-кнопок */
+a.btn, a.btn:link, a.btn:visited, a.btn:hover, a.btn:active, a.btn:focus,
+.btn-primary, .btn-success, .btn-danger, .btn-warning {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 600;
+}
+.btn-primary, a.btn-primary { background-color: #1565c0 !important; }
+.btn-primary:hover, a.btn-primary:hover { background-color: #0d47a1 !important; }
+.btn-success, a.btn-success { background-color: #2e7d32 !important; }
+.btn-success:hover, a.btn-success:hover { background-color: #1b5e20 !important; }
+.btn-warning, a.btn-warning { background-color: #ef6c00 !important; }
+.btn-warning:hover, a.btn-warning:hover { background-color: #e65100 !important; }
+.btn-danger, a.btn-danger { background-color: #c62828 !important; }
+.btn-danger:hover, a.btn-danger:hover { background-color: #b71c1c !important; }
+
+/* --- тёмная тема --- */
+html[data-theme="dark"] {
+    --color-primary: #64b5f6;
+    --color-secondary: #81c784;
+    --color-accent: #ffb74d;
+    --color-bg: #121820;
+    --color-text: #e3e8ee;
+    --color-muted: #9ea7b3;
+}
+html[data-theme="dark"] body { background: #121820; color: var(--color-text); }
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .nav-vertical,
+html[data-theme="dark"] main[role="main"],
+html[data-theme="dark"] .vacancy-float,
+html[data-theme="dark"] .contact-card,
+html[data-theme="dark"] article.product-card,
+html[data-theme="dark"] .feedback-section,
+html[data-theme="dark"] .js-task-card,
+html[data-theme="dark"] .api-subcard,
+html[data-theme="dark"] .gen-element-card,
+html[data-theme="dark"] .add-contact-dropdown,
+html[data-theme="dark"] .contact-details-panel,
+html[data-theme="dark"] .contact-award-panel,
+html[data-theme="dark"] .chart-canvas-wrapper {
+    background: #1c2530; color: #e3e8ee; border-color: #2f3e4f;
+}
+html[data-theme="dark"] article.product-card:nth-child(odd),
+html[data-theme="dark"] table.data-table tbody tr:nth-child(even),
+html[data-theme="dark"] #price-table tbody tr:nth-child(even),
+html[data-theme="dark"] .faq-item:nth-child(even) { background: #232f3e; }
+html[data-theme="dark"] table.data-table tbody tr:nth-child(odd),
+html[data-theme="dark"] #price-table tbody tr:nth-child(odd) { background: #1c2530; }
+html[data-theme="dark"] #latest-news,
+html[data-theme="dark"] blockquote,
+html[data-theme="dark"] .faq-item summary { background: #233142; color: #e3e8ee; border-color: #354960; }
+html[data-theme="dark"] input, html[data-theme="dark"] select, html[data-theme="dark"] textarea {
+    background: #141c24; color: #e3e8ee; border-color: #3a4b5e;
+}
+html[data-theme="dark"] .pagination-btn { background: #2c3e50; color: #eceff1; }
+
+.theme-switcher-wrap { display: flex; align-items: center; }
+.theme-switch {
+    display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer;
+    font-weight: 600; font-size: 0.9rem; padding: 0.3rem 0.65rem;
+    border-radius: 20px; border: 1px solid var(--color-primary); background: rgba(21,101,192,0.08);
+}
+.theme-switch input { display: none; }
+.theme-switch-slider {
+    width: 36px; height: 20px; background: #90a4ae; border-radius: 20px; position: relative; transition: background 0.25s;
+}
+.theme-switch-slider::after {
+    content: ""; position: absolute; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff; top: 3px; left: 3px; transition: transform 0.25s;
+}
+.theme-switch input:checked + .theme-switch-slider { background: var(--color-primary); }
+.theme-switch input:checked + .theme-switch-slider::after { transform: translateX(16px); }
+
+/* --- слайдер --- */
+.js-slider-container { position: relative; max-width: 860px; margin: 1rem auto; user-select: none; }
+.js-slider-viewport { position: relative; border-radius: 12px; overflow: hidden; background: #1b2631; min-height: 260px; }
+.js-slide { display: none; position: relative; }
+.js-slide.active { display: block; }
+.js-slide-link, .js-slide-link:link, .js-slide-link:visited, .js-slide-link:hover {
+    display: block; position: relative; color: #fff !important; text-decoration: none !important;
+}
+.js-slide img { width: 100%; height: 320px; object-fit: cover; display: block; }
+.js-slider-counter {
+    position: absolute; top: 12px; left: 14px; z-index: 10; background: rgba(0,0,0,0.65);
+    color: #fff; padding: 0.25rem 0.65rem; border-radius: 6px; font-weight: 700;
+}
+.js-slide-caption {
+    position: absolute; bottom: 0; left: 0; right: 0; color: #fff;
+    background: linear-gradient(transparent, rgba(0,0,0,0.82)); padding: 1.5rem 1rem 0.85rem; text-align: center;
+}
+.js-slider-prev, .js-slider-next {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 10;
+    background: rgba(0,0,0,0.55); color: #fff; width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.js-slider-prev { left: 12px; }
+.js-slider-next { right: 12px; }
+.js-slider-pagination { display: flex; justify-content: center; gap: 0.6rem; margin-top: 0.75rem; }
+.js-slider-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid var(--color-primary); background: transparent; padding: 0; }
+.js-slider-dot.active { background: var(--color-primary); transform: scale(1.2); }
+.slider-admin-panel { max-width: 860px; margin: 0.75rem auto 1.5rem; border: 1px solid #cfd8dc; border-radius: 8px; padding: 0.75rem 1rem; }
+.slider-config-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin: 0.75rem 0; align-items: center; }
+.checkbox-inline { display: inline-flex !important; align-items: center; gap: 0.5rem; cursor: pointer; }
+.checkbox-inline input[type="checkbox"] { width: auto !important; margin: 0 !important; }
+
+/* --- Задание 6: 3D-эффект карточек --- */
+.tilt-card { transform-style: preserve-3d; transition: transform 0.15s ease-out, box-shadow 0.2s ease-out; }
+.tilt-card-inner { transform: translateZ(18px); }
+
+/* --- Задания 3 и 5: Таблица Контакты, Валидация и Пагинация --- */
+.contacts-toolbar, .catalog-pagination-controls {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 1rem; margin: 1rem 0; padding: 0.85rem 1rem; border-radius: 8px; background: rgba(21,101,192,0.06);
+}
+.filter-controls, .contacts-action-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.filter-controls input, .catalog-pagination-controls select { margin-bottom: 0; width: auto; min-width: 240px; }
+.add-contact-dropdown, .contact-details-panel, .contact-award-panel {
+    border: 2px solid var(--color-primary); border-radius: 8px; padding: 1.25rem; margin: 1rem 0; background: #f8fbff;
+}
+.add-contact-grid, .student-form-grid, .chart-controls-grid, .gen-attrs-grid, .web-apis-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.85rem; align-items: center;
+}
+/* Невалидный ввод: красная граница и розовый фон по ТЗ */
+input.input-invalid { border: 2px solid #d32f2f !important; background-color: #ffcdd2 !important; color: #b71c1c !important; }
+input.input-valid { border: 2px solid #2e7d32 !important; background-color: #e8f5e9 !important; color: #1b5e20 !important; }
+.validation-result-box, .task-output-box, .sort-status-bar {
+    margin: 0.75rem 0; padding: 0.75rem 1rem; border-radius: 6px; border-left: 4px solid var(--color-primary); background: rgba(21,101,192,0.08);
+}
+.validation-result-box.is-invalid, .task-output-box.is-invalid { border-left-color: #d32f2f; background: #ffebee; color: #b71c1c; }
+.validation-result-box.is-valid, .task-output-box.is-valid { border-left-color: #2e7d32; background: #e8f5e9; color: #1b5e20; }
+.table-responsive-wrap { overflow-x: auto; }
+.contacts-interactive-table { max-width: 100%; }
+.sortable-th { cursor: pointer; user-select: none; white-space: nowrap; }
+.contact-table-row { cursor: pointer; }
+.contact-table-row.selected-row { outline: 2px solid var(--color-accent); background: rgba(255,111,0,0.12) !important; }
+.table-avatar-img, .details-avatar { border-radius: 50%; object-fit: cover; border: 2px solid var(--color-primary); }
+.details-card-layout { display: flex; gap: 1.25rem; align-items: center; flex-wrap: wrap; }
+.pagination-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.45rem; margin: 1.25rem 0; }
+.pagination-btn { background: #e0e0e0; color: #212121; padding: 0.4rem 0.85rem; font-weight: 600; }
+.pagination-btn.active { background: #1565c0 !important; color: #fff !important; }
+
+/* --- Задание 11 (Вариант 10): Корзина с падающими товарами бытовой химии --- */
+.scroll-anim-section { margin: 2rem 0; padding: 1.25rem; border-radius: 12px; border: 2px dashed var(--color-primary); }
+.scroll-basket-stage {
+    position: relative; height: 320px; max-width: 760px; margin: 1rem auto; border-radius: 12px;
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.9), rgba(227,242,253,0.75));
+    border: 1px solid #bbdefb; overflow: hidden;
+}
+html[data-theme="dark"] .scroll-basket-stage { background: #0f172a; border-color: #334155; }
+.falling-chem-item {
+    position: absolute; top: 10px; left: 20%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; background: #fff;
+    padding: 0.35rem 0.55rem; border-radius: 10px; border: 2px solid var(--color-primary); z-index: 2;
+}
+html[data-theme="dark"] .falling-chem-item { background: #1e293b; color: #f8fafc; }
+.falling-chem-item img { width: 48px; height: 48px; object-fit: contain; }
+.falling-chem-item span { font-size: 0.75rem; font-weight: 700; }
+.chem-basket { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); width: 300px; z-index: 5; text-align: center; }
+.chem-basket-handle { width: 140px; height: 26px; margin: 0 auto -6px; border: 5px solid var(--color-accent); border-bottom: none; border-radius: 40px 40px 0 0; }
+.chem-basket-body {
+    background: linear-gradient(135deg, var(--color-primary), #0d47a1); color: #fff;
+    padding: 1rem; border-radius: 10px 10px 28px 28px; border: 3px solid #fff; display: flex; flex-direction: column;
+}
+
+/* --- Страница заданий ЛР3 (/js-tasks/) --- */
+.js-tasks-quicknav, .generator-trigger-bar, .gen-preview-row, .gen-live-wrap, .gen-delete-controls, .inheritance-mode-Bar {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between;
+}
+.js-tasks-quicknav { justify-content: flex-start; margin: 1rem 0; }
+.js-task-card, .gen-element-card, .api-subcard, .chart-canvas-wrapper {
+    border: 1px solid #cfd8dc; border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; background: #fff;
+}
+.gen-index-badge, .badge-mode { background: var(--color-primary); color: #fff; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 8px; }
+.gen-code-preview { background: #263238; color: #80cbc4; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.85rem; }
+#bubbles-anim-canvas { max-width: 100%; border-radius: 10px; cursor: pointer; display: block; margin: 1rem auto; }
+#contacts-table-preloader[hidden] {
+    display: none !important;
+}

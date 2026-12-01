@@ -3486,3 +3486,80 @@ WARNING 2026-10-30 10:39:26,089 log Not Found: /media/news/8.jpg
 WARNING 2026-10-30 10:39:26,220 log Not Found: /media/news/9.jpg
 WARNING 2026-10-30 10:39:26,362 log Not Found: /media/news/10.jpg
 INFO 2026-11-18 15:53:06,152 autoreload Watching for file changes with StatReloader
+INFO 2026-11-18 16:19:47,928 views Админ admin (Покупатель) создал промокод: SAVE10
+WARNING 2026-11-18 16:19:49,181 log Not Found: /orders/dashboard/
+INFO 2026-11-18 16:19:49,353 views Товар New Product создан администратором admin (Покупатель)
+INFO 2026-11-18 16:19:49,354 views Товар удален админом admin (Покупатель)
+WARNING 2026-11-18 16:19:50,047 views Несанкционированный доступ к списку клиентов: buyer (Покупатель)
+WARNING 2026-11-18 16:19:50,047 log Forbidden: /users/clients/
+INFO 2026-11-18 16:19:50,374 views Пользователь вышел из системы.
+INFO 2026-11-18 16:19:50,700 views Пользователь testuser успешно вошел в систему.
+INFO 2026-11-18 16:19:50,701 views Пользователь вышел из системы.
+INFO 2026-11-18 16:45:23,135 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-18 16:45:47,202 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-11-18 16:45:47,209 log Not Found: /apple-touch-icon.png
+WARNING 2026-11-18 16:45:47,211 log Not Found: /favicon.ico
+WARNING 2026-11-18 16:45:47,206 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-11-18 16:45:47,266 log Not Found: /apple-touch-icon.png
+ERROR 2026-11-18 16:46:16,708 log Internal Server Error: /api/contacts/
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: info/table_data.json
+INFO 2026-11-18 22:14:55,744 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 17:15:19,841 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 17:15:38,429 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 17:16:07,298 views Пользователь kate успешно вошел в систему.
+WARNING 2026-11-19 17:17:12,906 log Not Found: /favicon.ico
+ERROR 2026-11-19 17:24:10,366 log Internal Server Error: /api/contacts/
+Traceback (most recent call last):
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/core/handlers/base.py", line 221, in _get_response
+    response = response.render()
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 90, in rendered_content
+    template = self.resolve_template(self.template_name)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/response.py", line 72, in resolve_template
+    return select_template(template, using=self.using)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/django/template/loader.py", line 47, in select_template
+    raise TemplateDoesNotExist(", ".join(template_name_list), chain=chain)
+django.template.exceptions.TemplateDoesNotExist: info/table_data.json
+INFO 2026-11-19 17:29:20,979 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/views.py changed, reloading.
+INFO 2026-11-19 17:29:21,338 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 17:29:25,719 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/urls.py changed, reloading.
+INFO 2026-11-19 17:29:25,956 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 17:29:32,078 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/views.py changed, reloading.
+INFO 2026-11-19 17:29:32,258 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-19 17:58:59,462 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-11-19 17:58:59,466 log Not Found: /apple-touch-icon.png
+WARNING 2026-11-19 17:58:59,469 log Not Found: /favicon.ico
+INFO 2026-11-19 18:04:54,238 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/views.py changed, reloading.
+INFO 2026-11-19 18:04:54,580 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 18:04:56,683 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/views.py changed, reloading.
+INFO 2026-11-19 18:04:56,866 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 21:10:37,909 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 21:11:00,898 autoreload Watching for file changes with StatReloader
+INFO 2026-11-19 21:11:57,571 autoreload /Users/kategorbenko/СТЗweb-пр/LR55/info/views.py changed, reloading.
+INFO 2026-11-19 21:11:57,766 autoreload Watching for file changes with StatReloader
+WARNING 2026-11-19 22:37:28,430 log Not Found: /apple-touch-icon-precomposed.png
+WARNING 2026-11-19 22:37:28,434 log Not Found: /apple-touch-icon.png
+WARNING 2026-11-19 22:37:28,436 log Not Found: /favicon.ico
+WARNING 2026-11-19 22:37:29,643 log Not Found: /apple-touch-icon.png
+WARNING 2026-11-19 22:37:29,646 log Not Found: /favicon.ico
+WARNING 2026-11-19 22:37:29,645 log Not Found: /apple-touch-icon-precomposed.png
+INFO 2026-11-20 01:32:15,063 autoreload Watching for file changes with StatReloader
+INFO 2026-11-20 01:50:58,459 autoreload Watching for file changes with StatReloader

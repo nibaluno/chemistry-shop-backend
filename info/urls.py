@@ -1,4 +1,5 @@
 from django.urls import path, re_path
+from django.views.generic import TemplateView
 from . import views
 
 urlpatterns = [
@@ -14,6 +15,13 @@ urlpatterns = [
     path('glossary/delete/<int:id>/', views.glossary_delete, name='glossary_delete'),
 
     path('contacts/', views.contacts_view, name='contacts'),
+    path('api/contacts/', views.contacts_api_view, name='contacts_api'),
+    path(
+        'js-tasks/',
+        TemplateView.as_view(template_name='info/js_tasks.html'),
+        name='js_tasks',
+    ),
+
     path('vacancies/', views.vacancies_view, name='vacancies'),
     path('privacy/', views.privacy_view, name='privacy'),
     path('reviews/', views.reviews_view, name='reviews_info'),

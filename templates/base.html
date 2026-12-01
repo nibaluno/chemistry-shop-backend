@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="ru" dir="ltr" itemscope itemtype="https://schema.org/WebPage">
+<html lang="ru" dir="ltr" data-theme="light" itemscope itemtype="https://schema.org/WebPage">
 <head>
 
     <meta charset="UTF-8">
@@ -22,7 +22,19 @@
 
     <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}" sizes="any">
     <link rel="canonical" href="{{ request.build_absolute_uri }}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=7">
+    <link rel="stylesheet" href="{% static 'css/lr3.css' %}?v=7">
+
+    <script>
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('himtorg_theme');
+                if (savedTheme === 'dark' || savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', savedTheme);
+                }
+            } catch (e) {}
+        })();
+    </script>
 
     <script type="application/ld+json">
     {
@@ -58,10 +70,11 @@
                 <ul role="menubar">
                     <li role="none"><a href="{% url 'home' %}" role="menuitem" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Главная</a></li>
                     <li role="none"><a href="{% url 'about' %}" role="menuitem" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>О компании</a></li>
-                    <li role="none"><a href="{% url 'product_list' %}" role="menuitem">Каталог</a></li>
+                    <li role="none"><a href="{% url 'product_list' %}" role="menuitem" {% if request.resolver_match.url_name == 'product_list' %}aria-current="page"{% endif %}>Каталог</a></li>
                     <li role="none"><a href="{% url 'cart' %}" role="menuitem" title="Корзина заказа">Корзина</a></li>
-                    <li role="none"><a href="{% url 'news_list' %}" role="menuitem">Новости</a></li>
-                    <li role="none"><a href="{% url 'contacts' %}" role="menuitem">Контакты</a></li>
+                    <li role="none"><a href="{% url 'news_list' %}" role="menuitem" {% if request.resolver_match.url_name == 'news_list' %}aria-current="page"{% endif %}>Новости</a></li>
+                    <li role="none"><a href="{% url 'contacts' %}" role="menuitem" {% if request.resolver_match.url_name == 'contacts' %}aria-current="page"{% endif %}>Контакты</a></li>
+                    <li role="none"><a href="{% url 'js_tasks' %}" role="menuitem" {% if request.resolver_match.url_name == 'js_tasks' %}aria-current="page"{% endif %}>ЛР3 (JS)</a></li>
 
                     {% if user.is_authenticated %}
                         <li role="none"><a href="{% url 'profile' %}" role="menuitem">Профиль ({{ user.username }})</a></li>
@@ -84,6 +97,14 @@
                     {% endif %}
                 </ul>
             </nav>
+
+            <div class="theme-switcher-wrap" aria-label="Выбор темы оформления">
+                <label class="theme-switch" for="theme-toggle-checkbox" title="Переключить тему (Светлая / Тёмная)">
+                    <input type="checkbox" id="theme-toggle-checkbox" aria-label="Тёмная тема">
+                    <span class="theme-switch-slider"></span>
+                    <span class="theme-switch-label" id="theme-toggle-label">☀️ Светлая</span>
+                </label>
+            </div>
         </div>
     </header>
 
@@ -104,6 +125,8 @@
                 <li><a href="{% url 'glossary' %}" title="Словарь терминов">Словарь</a></li>
                 <li><a href="{% url 'vacancies' %}" title="Открытые вакансии">Вакансии</a></li>
                 <li><a href="{% url 'reviews_info' %}" title="Отзывы покупателей">Отзывы</a></li>
+                <li><a href="{% url 'contacts' %}" title="Таблица контактов сотрудников (ЛР3)">Контакты (Таблица JS)</a></li>
+                <li><a href="{% url 'js_tasks' %}" title="Задания ЛР3 Вариант 10">Задания ЛР3 (JS)</a></li>
                 <li><a href="{% url 'privacy' %}" title="Политика конфиденциальности">Политика</a></li>
                 <li><a href="{% static 'documents/privacy-policy.txt' %}" download title="Скачать политику конфиденциальности">Скачать политику (TXT)</a></li>
                 <li><a href="#site-footer" title="Перейти к подвалу">К подвалу ↓</a></li>
@@ -121,6 +144,7 @@
             <a href="{% url 'privacy' %}" title="Политика конфиденциальности">Политика конфиденциальности</a> |
             <a href="{% url 'contacts' %}" title="Контактная информация">Контакты</a> |
             <a href="{% url 'about' %}" title="О компании">О нас</a> |
+            <a href="{% url 'js_tasks' %}" title="Задания ЛР3 JS">ЛР3 JS (Вариант 10)</a> |
             <a href="#top" title="Вернуться наверх">Наверх ↑</a>
         </p>
         <address itemscope itemtype="https://schema.org/PostalAddress">
@@ -131,14 +155,15 @@
         </address>
     </footer>
 
-    <!-- Прелоадер (ЛР2, вариант: точки по кругу) — без JS -->
-    <div class="page-preloader" role="status" aria-label="Индикатор загрузки">
-        <p>Загрузка данных…</p>
+    <!-- Прелоадер (ЛР2, вариант: точки по кругу) + управление через JS в ЛР3 -->
+    <div class="page-preloader" id="global-preloader" role="status" aria-label="Индикатор загрузки" hidden>
+        <p id="global-preloader-text">Загрузка данных…</p>
         <div class="preloader-dots" aria-hidden="true">
             <span></span><span></span><span></span><span></span>
         </div>
     </div>
 
+    <script src="{% static 'js/lr3_site.js' %}?v=7"></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

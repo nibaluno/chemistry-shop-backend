@@ -1,19 +1,15 @@
 import calendar
+import json
+import logging
+import time
 import zoneinfo
-from django.shortcuts import render, get_object_or_404
-from django.http import HttpResponseRedirect, HttpResponseNotFound
-from django.utils import timezone 
-from .models import News, CompanyInfo, GlossaryTerm, Contact, Vacancy, PrivacyPolicy
-from store.models import Review
-import logging 
-from django.contrib.auth.decorators import user_passes_test
-
-
+from django.contrib.auth import get_user_model
+from django.views.decorators.csrf import csrf_exempt
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import HttpResponseRedirect, HttpResponseNotFound
+from django.http import HttpResponseRedirect, HttpResponseNotFound, JsonResponse
 from django.utils import timezone
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import login_required, user_passes_test
 from .models import News, CompanyInfo, GlossaryTerm, Contact, Vacancy, PrivacyPolicy, Partner
 from store.models import Review, Product
 
@@ -66,6 +62,77 @@ def about_view(request):
 def contacts_view(request):
     contacts = Contact.objects.all()
     return render(request, 'info/contacts.html', {'contacts': contacts})
+
+@csrf_exempt
+def contacts_api_view(request):
+    if request.method == 'POST':
+        try:
+            payload = json.loads(request.body.decode('utf-8'))
+        except (ValueError, UnicodeDecodeError):
+            return JsonResponse({'error': 'Некорректный JSON'}, status=400)
+
+        full_name = (payload.get('full_name') or '').strip()
+        job_desc = (payload.get('job_description') or '').strip()
+        phone = (payload.get('phone') or '').strip()
+        email = (payload.get('email') or '').strip()
+        site_url = (payload.get('site_url') or '').strip()
+
+        if not (full_name and job_desc and phone and email):
+            return JsonResponse({'error': 'Заполните все обязательные поля'}, status=400)
+
+        parts = full_name.split()
+        last_name = parts[0]
+        first_name = ' '.join(parts[1:]) if len(parts) > 1 else ''
+
+        User = get_user_model()
+        username = f"contact_{int(time.time() * 1000)}"
+        user = User.objects.create(
+            username=username,
+            first_name=first_name[:150],
+            last_name=last_name[:150],
+            email=email,
+        )
+        user.set_unusable_password()
+        user.save()
+
+        contact = Contact.objects.create(
+            employee=user,
+            position=job_desc[:100],
+            job_description=job_desc,
+            phone=phone[:20],
+            email=email,
+        )
+
+        return JsonResponse({
+            'contact': {
+                'id': contact.id,
+                'full_name': full_name,
+                'last_name': last_name,
+                'position': contact.position,
+                'job_description': contact.job_description,
+                'photo_url': '/static/images/avatar-4.png',
+                'site_url': site_url,
+                'phone': contact.phone,
+                'email': contact.email,
+            }
+        }, status=201)
+
+    items = []
+    for c in Contact.objects.select_related('employee').order_by('-id'):
+        full_name = (c.employee.get_full_name() or '').strip() or c.employee.username
+        last_name = (c.employee.last_name or '').strip() or full_name.split()[0]
+        job = (c.job_description or '').strip() or c.position
+        items.append({
+            'id': c.id,
+            'full_name': full_name,
+            'last_name': last_name,
+            'position': c.position,
+            'job_description': job,
+            'photo_url': c.photo.url if c.photo else '/static/images/avatar-2.png',
+            'phone': c.phone,
+            'email': c.email,
+        })
+    return JsonResponse({'contacts': items})
 
 #«Вакансии(таблица в базе данных): список вакансий с описанием»
 def vacancies_view(request):

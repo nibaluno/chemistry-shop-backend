@@ -1,0 +1,339 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Задания ЛР3 JS (Вариант 10) — ХимТорг{% endblock %}
+{% block meta_description %}Лабораторная работа №3 по JavaScript (Вариант 10): генератор элементов формы, проверка даты рождения, ООП и наследование, Web API, графики Chart.js и анимация.{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<article id="js-tasks-page" class="js-lab-page">
+
+    <header class="js-lab-header">
+        <h1>Лабораторная работа №3 — JavaScript (Вариант 10)</h1>
+        <p>Отдельная страница для демонстрации заданий по изучению возможностей JavaScript, ООП, браузерных API, библиотеки Chart.js и анимации.</p>
+        <nav class="js-tasks-quicknav" aria-label="Быстрая навигация по заданиям ЛР3">
+            <a href="#task-4" class="btn btn-primary">Задание 4 (Генератор Checkbox)</a>
+            <a href="#task-7" class="btn btn-primary">Задание 7 (Дата рождения)</a>
+            <a href="#task-8" class="btn btn-primary">Задание 8 (Классы, Вариант 10)</a>
+            <a href="#task-9" class="btn btn-primary">Задание 9 (Web API)</a>
+            <a href="#task-10" class="btn btn-primary">Задание 10 (Chart.js, Вариант 10)</a>
+            <a href="#task-11" class="btn btn-primary">Задание 11 (Анимации, Вариант 10)</a>
+        </nav>
+    </header>
+
+
+    <section id="task-4" class="js-task-card" aria-labelledby="task4-heading">
+        <h2 id="task4-heading">Задание 4 (Вариант 10): Интерактивный генератор <code>&lt;input type="checkbox"&gt;</code></h2>
+        <p>
+            <strong>Условие варианта 10:</strong> Реализовать флажок, при нажатии на который генерируется элемент формы
+            <code>&lt;input type="checkbox"&gt;</code> с интерактивной установкой атрибутов
+            <code>name</code>, <code>value</code>, <code>checked</code>, <code>required</code>, <code>disabled</code>
+            (соответствующие поля настройки генерируются одновременно с элементом). Обеспечено добавление множества элементов,
+            удаление выбранного элемента и сохранение в <code>localStorage</code> при обновлении страницы.
+        </p>
+
+        <div class="generator-trigger-bar">
+            <label class="generator-master-checkbox">
+                <input type="checkbox" id="spawn-checkbox-trigger">
+                <span><strong>Флажок генерации:</strong> отметьте этот флажок, чтобы сгенерировать новый элемент <code>&lt;input type="checkbox"&gt;</code> с полями настройки его атрибутов</span>
+            </label>
+            <button type="button" id="add-checkbox-element-btn" class="btn btn-success">+ Добавить ещё элемент</button>
+            <button type="button" id="delete-selected-elements-btn" class="btn btn-danger">🗑 Удалить отмеченные для удаления</button>
+            <button type="button" id="clear-all-elements-btn" class="btn btn-warning">Очистить все</button>
+        </div>
+
+        <div id="generated-elements-container" class="generated-elements-list" aria-live="polite"></div>
+    </section>
+
+    <!-- =====================================================================
+         ЗАДАНИЕ 7:
+         Запрос даты рождения, расчет количества лет, сообщение о дне недели
+         введенной даты для совершеннолетних и алерт о необходимости разрешения
+         родителей на использование сайта, если несовершеннолетний.
+         ===================================================================== -->
+    <section id="task-7" class="js-task-card" aria-labelledby="task7-heading">
+        <h2 id="task7-heading">Задание 7: Проверка даты рождения и расчёт возраста</h2>
+        <p>
+            Введите дату рождения в поле ниже или нажмите кнопку вызова диалогового окна <code>prompt()</code>.
+            Для совершеннолетних (18 лет и старше) выводится количество полных лет и день недели введённой даты рождения.
+            Для несовершеннолетних вызывается <code>alert()</code> о необходимости разрешения родителей на использование сайта.
+        </p>
+
+        <div class="birthdate-controls">
+            <div>
+                <label for="birthdate-input">Дата рождения:</label>
+                <input type="date" id="birthdate-input" value="2005-05-15">
+            </div>
+            <div class="form-actions">
+                <button type="button" id="check-birthdate-btn" class="btn btn-primary">Рассчитать возраст и проверить</button>
+                <button type="button" id="prompt-birthdate-btn" class="btn btn-success">Запросить через prompt()</button>
+            </div>
+        </div>
+
+        <div id="birthdate-result-box" class="task-output-box" aria-live="polite">
+            Выберите дату рождения и нажмите «Рассчитать возраст и проверить».
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         ЗАДАНИЕ 8 (Вариант 10):
+         Массив объектов со сведениями о студентах вуза:
+         фамилия, имя, отчество, пол (мужской, женский), возраст (от 16 до 35),
+         номер курса (от 1 до 5). Узнать номер курса, на котором обучается
+         наибольший процент мужчин.
+         Два варианта реализации:
+         1) Функциональный стиль (прототипное наследование)
+         2) Конструкция class / extends (ES6)
+         Базовый класс и класс-наследник содержат по 5 методов (включая геттеры/сеттеры,
+         добавление из формы, вывод всех объектов, вывод результата).
+         ===================================================================== -->
+    <section id="task-8" class="js-task-card" aria-labelledby="task8-heading">
+        <h2 id="task8-heading">Задание 8 (Вариант 10): Базовый класс и класс-наследник (Прототипы и <code>class / extends</code>)</h2>
+        <p>
+            <strong>Условие варианта 10:</strong> Дан массив объектов, в котором содержится информация о студентах некоторого вуза:
+            фамилия, имя, отчество студента, его пол (мужской, женский), возраст (от 16 до 35), а также номер курса, на котором он учится (от 1 до 5).
+            Узнать номер курса, на котором обучается наибольший процент мужчин.
+        </p>
+
+        <div class="inheritance-mode-Bar">
+            <label for="oop-mode-select"><strong>Выберите вариант реализации наследования:</strong></label>
+            <select id="oop-mode-select">
+                <option value="es6" selected>Вариант 2: Конструкция «class» / «extends» (ES6)</option>
+                <option value="proto">Вариант 1: Функциональный стиль — прототипное наследование (Object.create)</option>
+            </select>
+            <span id="oop-mode-badge" class="badge-mode">Активен: class / extends</span>
+        </div>
+
+        <form id="student-add-form" class="student-form" onsubmit="return false;">
+            <fieldset>
+                <legend>Добавление студента в массив объектов</legend>
+                <div class="student-form-grid">
+                    <div>
+                        <label for="st-last-name">Фамилия *</label>
+                        <input type="text" id="st-last-name" placeholder="Орлов" required>
+                    </div>
+                    <div>
+                        <label for="st-first-name">Имя *</label>
+                        <input type="text" id="st-first-name" placeholder="Максим" required>
+                    </div>
+                    <div>
+                        <label for="st-patronymic">Отчество *</label>
+                        <input type="text" id="st-patronymic" placeholder="Игоревич" required>
+                    </div>
+                    <div>
+                        <label for="st-gender">Пол *</label>
+                        <select id="st-gender">
+                            <option value="мужской" selected>мужской</option>
+                            <option value="женский">женский</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="st-age">Возраст (16–35) *</label>
+                        <input type="number" id="st-age" min="16" max="35" value="20" required>
+                    </div>
+                    <div>
+                        <label for="st-course">Номер курса (1–5) *</label>
+                        <input type="number" id="st-course" min="1" max="5" value="3" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="st-add-btn" class="btn btn-success">+ Добавить студента (метод addFromForm)</button>
+                    <button type="button" id="st-calc-btn" class="btn btn-primary">📊 Рассчитать курс с наибольшим % мужчин (метод renderResult)</button>
+                    <button type="button" id="st-reset-btn" class="btn btn-warning">Сбросить к исходным данным</button>
+                </div>
+            </fieldset>
+        </form>
+
+        <div id="students-result-output" class="task-output-box highlight-result" aria-live="polite"></div>
+
+        <div class="table-responsive-wrap">
+            <table class="data-table" id="students-table">
+                <caption>Массив объектов студентов вуза (вывод методом renderAllObjects)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">№</th>
+                        <th scope="col">ФИО студента</th>
+                        <th scope="col">Пол</th>
+                        <th scope="col">Возраст</th>
+                        <th scope="col">Курс</th>
+                        <th scope="col">Класс / Прототип</th>
+                    </tr>
+                </thead>
+                <tbody id="students-table-body"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         ЗАДАНИЕ 9:
+         Демонстрация использования дополнительных браузерных API
+         (Синтез речи Web Speech API, Геолокация Geolocation API, Батарея Battery Status API)
+         ===================================================================== -->
+    <section id="task-9" class="js-task-card" aria-labelledby="task9-heading">
+        <h2 id="task9-heading">Задание 9: Демонстрация дополнительных браузерных Web API</h2>
+        <div class="web-apis-grid">
+            <!-- 1. Синтез речи (Web Speech API) -->
+            <div class="api-subcard">
+                <h3>🔊 1. Синтез речи (Web Speech API)</h3>
+                <label for="speech-text-input">Текст для озвучивания:</label>
+                <textarea id="speech-text-input" rows="3">Добро пожаловать в интернет-магазин бытовой химии ХимТорг! Скидки до тридцати процентов на все товары.</textarea>
+                <div class="speech-sliders">
+                    <label>Скорость: <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1"></label>
+                    <label>Тон: <input type="range" id="speech-pitch" min="0.5" max="2" step="0.1" value="1"></label>
+                </div>
+                <div class="form-actions">
+                    <button type="button" id="speech-speak-btn" class="btn btn-primary">▶ Озвучить</button>
+                    <button type="button" id="speech-stop-btn" class="btn btn-danger">⏹ Стоп</button>
+                </div>
+                <p id="speech-status" class="api-status-text">Готов к синтезу речи.</p>
+            </div>
+
+            <!-- 2. Геолокация (Geolocation API) -->
+            <div class="api-subcard">
+                <h3>📍 2. Геолокация (Geolocation API)</h3>
+                <p>Определение текущих географических координат пользователя для расчёта ближайшего пункта выдачи «ХимТорг».</p>
+                <div class="form-actions">
+                    <button type="button" id="geo-locate-btn" class="btn btn-success">Определить координаты</button>
+                </div>
+                <div id="geo-output" class="api-status-text">Нажмите кнопку для запроса координат.</div>
+            </div>
+
+            <!-- 3. Состояние батареи (Battery Status API) -->
+            <div class="api-subcard">
+                <h3>🔋 3. Батарея устройства (Battery Status API)</h3>
+                <p>Мониторинг уровня заряда аккумулятора и статуса подключения к сети питания.</p>
+                <div class="form-actions">
+                    <button type="button" id="battery-check-btn" class="btn btn-primary">Обновить статус батареи</button>
+                </div>
+                <div id="battery-output" class="api-status-text">Проверка Battery API…</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         ЗАДАНИЕ 10 (Вариант 10):
+         График Chart.js разложения функции в ряд Тейлора / Маклорена:
+         1 / (1 - x) = sum_{n=0}^{inf} x^n = 1 + x + x^2 + ..., |x| < 1
+         Два графика разных цветов в одной координатной оси:
+         1) F(x) — сумма ряда с точностью eps
+         2) Math F(x) — точное значение 1 / (1 - x)
+         Таблица: x | n | F(x) | Math F(x) | eps
+         Координатные оси, легенда, текст, аннотации, анимация построения и сохранение в файл
+         ===================================================================== -->
+    <section id="task-10" class="js-task-card" aria-labelledby="task10-heading">
+        <h2 id="task10-heading">Задание 10 (Вариант 10): Графики функции в Chart.js и таблица разложения в ряд</h2>
+        <p>
+            <strong>Формула варианта 10:</strong>
+            <code>F(x) = 1 / (1 - x) = &Sigma; x<sup>n</sup> = 1 + x + x<sup>2</sup> + x<sup>3</sup> + &hellip;</code> при <code>|x| &lt; 1</code>.
+        </p>
+
+        <div class="chart-controls-grid">
+            <div>
+                <label for="series-x-start">Начало диапазона x<sub>min</sub> (&gt; -1):</label>
+                <input type="number" id="series-x-start" min="-0.9" max="0.8" step="0.05" value="-0.75">
+            </div>
+            <div>
+                <label for="series-x-end">Конец диапазона x<sub>max</sub> (&lt; 1):</label>
+                <input type="number" id="series-x-end" min="-0.8" max="0.85" step="0.05" value="0.75">
+            </div>
+            <div>
+                <label for="series-x-step">Шаг &Delta;x:</label>
+                <input type="number" id="series-x-step" min="0.02" max="0.5" step="0.01" value="0.15">
+            </div>
+            <div>
+                <label for="series-eps">Точность &epsilon; (eps):</label>
+                <input type="number" id="series-eps" min="0.00001" max="0.1" step="0.001" value="0.01">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" id="build-chart-btn" class="btn btn-primary">📈 Построить графики и таблицу</button>
+            <button type="button" id="animate-chart-btn" class="btn btn-success">🎬 Анимировать построение графика по точкам</button>
+            <button type="button" id="save-chart-btn" class="btn btn-warning">💾 Сохранить график в файл (PNG)</button>
+        </div>
+
+        <div class="chart-canvas-wrapper">
+            <canvas id="taylor-series-chart" width="800" height="420" aria-label="График разложения функции 1/(1-x) в ряд и Math F(x)"></canvas>
+        </div>
+
+        <div class="table-responsive-wrap">
+            <table class="data-table" id="taylor-series-table">
+                <caption>Таблица значений разложения функции F(x) = 1 / (1 - x) в степенной ряд</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">x</th>
+                        <th scope="col">n (кол-во членов ряда)</th>
+                        <th scope="col">F(x) (сумма ряда)</th>
+                        <th scope="col">Math F(x) (модуль Math)</th>
+                        <th scope="col">eps (точность / погрешность)</th>
+                    </tr>
+                </thead>
+                <tbody id="taylor-series-tbody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         ЗАДАНИЕ 11 (Вариант 10):
+         1) Анимация при скроллинге: Корзина с падающими в нее товарами бытовой химии
+         2) Дополнительная интерактивная JS-анимация (генератор мыльных пузырей чистоты на Canvas)
+         ===================================================================== -->
+    <section id="task-11" class="js-task-card" aria-labelledby="task11-heading">
+        <h2 id="task11-heading">Задание 11 (Вариант 10): Анимация при скроллинге и дополнительная JS-анимация</h2>
+        <p>
+            <strong>Вариант 10 (Магазин бытовой химии):</strong> «Корзина с падающими в нее товарами бытовой химии» при прокрутке страницы вниз и возвратом товаров обратно при прокрутке вверх, а также дополнительная интерактивная анимация по вкусу (интерактивная лаборатория мыльных пузырей чистоты на <code>requestAnimationFrame</code>).
+        </p>
+
+        <div class="scroll-basket-stage" id="scroll-basket-stage">
+            <div class="falling-chem-item" data-start-x="12" data-start-y="8" data-end-x="36" data-end-y="185" data-rot="-20">
+                <img src="{% static 'images/product.png' %}" alt="Гель для стирки" width="60" height="60">
+                <span>Гель Color</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="30" data-start-y="12" data-end-x="43" data-end-y="190" data-rot="16">
+                <img src="{% static 'images/product.png' %}" alt="Средство для посуды" width="60" height="60">
+                <span>Fairy 900мл</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="50" data-start-y="6" data-end-x="50" data-end-y="182" data-rot="-12">
+                <img src="{% static 'images/product.png' %}" alt="Чистящий спрей" width="60" height="60">
+                <span>Спрей Эко</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="70" data-start-y="14" data-end-x="56" data-end-y="188" data-rot="22">
+                <img src="{% static 'images/product.png' %}" alt="Стиральный порошок" width="60" height="60">
+                <span>Порошок 3кг</span>
+            </div>
+            <div class="falling-chem-item" data-start-x="86" data-start-y="10" data-end-x="62" data-end-y="184" data-rot="-18">
+                <img src="{% static 'images/product.png' %}" alt="Кислородный отбеливатель" width="60" height="60">
+                <span>Отбеливатель</span>
+            </div>
+
+            <div class="chem-basket" id="chem-basket">
+                <div class="chem-basket-handle"></div>
+                <div class="chem-basket-body">
+                    <span class="chem-basket-title">🧺 Корзина бытовой химии</span>
+                    <span class="chem-basket-count" id="chem-basket-progress">Наполнение: 0%</span>
+                </div>
+            </div>
+        </div>
+
+        <h3>Дополнительная JS-анимация: Интерактивная пенная лаборатория «ХимТорг»</h3>
+        <p>Управление анимацией через <code>requestAnimationFrame</code>. Кликните по холсту, чтобы запустить волну пузырей чистоты!</p>
+        <div class="form-actions">
+            <button type="button" id="bubbles-toggle-btn" class="btn btn-primary">⏸ Пауза анимации</button>
+            <button type="button" id="bubbles-burst-btn" class="btn btn-success">🫧 Добавить пенный залп</button>
+            <button type="button" id="bubbles-speed-btn" class="btn btn-warning">⚡ Ускорить (x2)</button>
+        </div>
+        <div class="bubbles-canvas-wrap">
+            <canvas id="bubbles-anim-canvas" width="760" height="240" aria-label="Интерактивная анимация мыльных пузырей"></canvas>
+        </div>
+    </section>
+
+</article>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/lr3_tasks.js' %}?v=6"></script>
+{% endblock %}
